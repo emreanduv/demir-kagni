@@ -37,7 +37,7 @@
       helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p>
 <h3>Dokunmatik</h3><p>Sol alttaki yön tuşlarıyla yürü ve nişan al (yukarı: yukarıya ateş, aşağı: çömel). Sağdaki tuşlar: <b>Ateş</b>, <b>Zıpla</b>, <b>Bomba</b>.</p>
 <h3>Klavye</h3><p><b>WASD</b> ya da <b>oklar</b>: yürü / nişan · <b>J</b> ya da <b>Z</b>: ateş · <b>K</b>, <b>X</b> ya da <b>Boşluk</b>: zıpla · <b>L</b> ya da <b>C</b>: bomba · <b>Enter</b>: onay · <b>Esc</b> ya da <b>P</b>: mola</p>
-<h3>Oyun kolu</h3><p>Bluetooth kolla da oynanır.</p>
+<h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay</p>
 <h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p>`,
       tips: {
         kontrol: 'Sağa doğru yürü! Ateş ile vur, Zıpla ile engelleri aş.',
@@ -58,7 +58,7 @@
       helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p>
 <h3>Touch</h3><p>Walk and aim with the pad at bottom left (up: shoot up, down: crouch). Right buttons: <b>Fire</b>, <b>Jump</b>, <b>Bomb</b>.</p>
 <h3>Keyboard</h3><p><b>WASD</b> or <b>arrows</b>: walk / aim · <b>J</b> or <b>Z</b>: fire · <b>K</b>, <b>X</b> or <b>Space</b>: jump · <b>L</b> or <b>C</b>: bomb · <b>Enter</b>: confirm · <b>Esc</b> or <b>P</b>: pause</p>
-<h3>Gamepad</h3><p>Bluetooth controllers work too.</p>
+<h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm</p>
 <h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p>`,
       tips: {
         kontrol: 'Walk to the right! Fire to shoot, Jump to clear obstacles.',

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Demir Kağnı — Prototip</title>
@@ -148,6 +148,8 @@ const KB={},TK={},K={},prev={},KP={};
 const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',KeyZ:'fire',KeyJ:'fire',KeyX:'jump',KeyK:'jump',Space:'jump',KeyC:'bomb',KeyL:'bomb',Enter:'enter'};
 addEventListener('keydown',e=>{ensureAudio();const k=KM[e.code];if(k){if(!KB[k])KP[k]=1;KB[k]=1;e.preventDefault();}});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)KB[k]=0;});
+/* Oyun kolu (G111): kol klavye tuşlarına çevrilir. A zıpla, X/RT ateş, B/LT bomba, Start mola, Select onay */
+if(window.OyunKolu)OyunKolu.kur({esle:{a:'KeyX',b:'KeyC',x:'KeyZ',y:'KeyC',lb:'KeyC',rb:'KeyZ',lt:'KeyC',rt:'KeyZ',geri:'Enter',baslat:'KeyP'}});
 addEventListener('blur',()=>{for(const k of KEYS){KB[k]=0;TK[k]=0;}});
 const pressed=k=>K[k]&&!prev[k];
 let tap=null;
