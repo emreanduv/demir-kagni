@@ -180,7 +180,7 @@
     if (ovOpen() || coachOn) { for (const k of KEYS) KP[k] = 0; tap = null; gorunur(); return; }
     _update();
     coachTick();
-    if (state === 'win' && !kancaWin) { kancaWin = true; if (window.BildirimOrtak) BildirimOrtak.basari(); if (canRate() && !save.rated && (save.rateAsked || 0) < 2) { save.rateAsked = (save.rateAsked || 0) + 1; persist(); refresh(); $('rateBox').hidden = false; } }
+    if (state === 'win' && !kancaWin) { kancaWin = true; if (window.BildirimOrtak) (BildirimOrtak.basari(), window.Titresim && Titresim.basari()); if (canRate() && !save.rated && (save.rateAsked || 0) < 2) { save.rateAsked = (save.rateAsked || 0) + 1; persist(); refresh(); $('rateBox').hidden = false; } }
     if (state !== 'win') kancaWin = false;
     gorunur();
   };
