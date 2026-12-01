@@ -147,7 +147,7 @@ try:
     # --- satış bölgeleri (Çin anakarası hariç: oyun lisansı gerekir)
     av=api('GET',f'v1/apps/{AID}/appAvailabilityV2')
     if not (av and av.get('data')):
-        inc=[{'type':'territoryAvailabilities','id':'${'+t+'}','attributes':{'available':True},'relationships':{'territory':{'data':{'type':'territories','id':t}}}} for t in SATIS]
+        inc=[{'type':'territoryAvailabilities','id':'${'+t+'}','attributes':{'available':t!='CHN'},'relationships':{'territory':{'data':{'type':'territories','id':t}}}} for t in TER]
         if api('POST','v2/appAvailabilities',{'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':AID}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':x['id']} for x in inc]}}},'included':inc}) is not None: ok(f'{len(SATIS)} bölgede satış (Çin anakarası hariç)')
     else: ok('satış bölgeleri zaten ayarlı')
 
