@@ -32,7 +32,7 @@ jobs:
         env:
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: ${{ env.SURUM }}
-        run: chmod +x gradlew && ./gradlew bundleRelease --no-daemon
+        run: chmod +x gradlew && set -o pipefail && ./gradlew bundleRelease --no-daemon 2>&1 | tee $RUNNER_TEMP/gradle.log
       - name: Paketi builds dalına koy
         run: |
           OUT=demir-kagni-${{ env.SURUM }}-${{ github.run_number }}-unsigned.aab
@@ -45,3 +45,9 @@ jobs:
         with:
           name: demir-kagni-${{ env.SURUM }}-${{ github.run_number }}-unsigned.aab
           path: android/app/build/outputs/bundle/release/app-release.aab
+      - name: Günlüğü durum-android dalına yaz
+        if: always()
+        run: |
+          mkdir -p /tmp/d && cp $RUNNER_TEMP/gradle.log /tmp/d/ 2>/dev/null; echo "${{ job.status }}" > /tmp/d/sonuc.txt; cd /tmp/d
+          git init -q -b durum-android && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -qm "Android durum" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" durum-android
