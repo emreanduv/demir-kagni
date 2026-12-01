@@ -1,0 +1,33 @@
+name: App Store sayfasını hazırla (incelemeye göndermez)
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Sürüm (ör. 0.5.0)", required: true }
+  push:
+    branches: [main]
+    paths: [store/MAGAZA]
+permissions:
+  contents: write
+env:
+  ASC_KEY_ID: DJSHKK6T3P
+  ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+  BUNDLE: com.anduv.demirkagni
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip3 install --quiet pyjwt cryptography
+      - name: Sayfayı hazırla
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          VERSION_IN: ${{ inputs.version }}
+        run: |
+          V="$VERSION_IN"; [ -n "$V" ] || V=$(head -1 store/MAGAZA)
+          VERSION="$V" python3 araclar/asc_magaza.py
+      - name: Durumu durum-magaza dalına yaz
+        if: always()
+        run: |
+          mkdir -p /tmp/d && cp durum.json /tmp/d/ 2>/dev/null || echo '{}' > /tmp/d/durum.json; cd /tmp/d
+          git init -q -b durum-magaza && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -qm "Mağaza hazırlık durumu" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" durum-magaza
