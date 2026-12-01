@@ -186,18 +186,20 @@
       const vy = [P + 12, P + 12, vh - g.alt - 18, vh - g.alt - 18], vx = [L + 6, vw - R - 15, L + 6, vw - R - 15];
       vidalar.forEach((v, i) => yer(v, { left: vx[i] + 'px', top: vy[i] + 'px' }));
     } else {
-      const S = Math.round(Math.min(190, Math.max(150, vw * 0.18))), L = S + g.sol, R = S + g.sag, ust = Math.max(6, g.ust), alt = Math.max(6, g.alt);
+      // iPhone yan tutulunca ekranın iki kenarındaki ~40 px'te dokunuşu sistem jestleri geciktirir/yutar (çentik, kenardan kaydırma): tuşlar içeri alınır
+      const kS = Math.max(g.sol, 40), kG = Math.max(g.sag, 34);
+      const S = Math.round(Math.min(205, Math.max(176, vw * 0.21))), L = S + kS, R = S + kG, ust = Math.max(6, g.ust), alt = Math.max(6, g.alt);
       const fw = vw - L - R, fh = vh - ust - alt;
       yer(cerceve, { left: L + 'px', top: ust + 'px', width: fw - 4 + 'px', height: fh - 4 + 'px' });
       kut = { x: L + 7, y: ust + 7, w: fw - 14, h: fh - 14 };
       const ort = vh / 2;
-      yer(ad, { left: g.sol + S / 2 + 'px', top: ust + 6 + 'px', transform: 'translateX(-50%) scale(.72)' });
-      yer(hac, { left: g.sol + (S - 130) / 2 + 'px', top: ort - 65 + 'px' });
-      yer(A, { right: g.sag + 10 + 'px', top: ort - 80 + 'px' });
-      yer(B, { right: g.sag + S - 80 + 'px', top: ort - 14 + 'px' });
-      yer(C, { right: g.sag + 18 + 'px', top: ort + 26 + 'px' });
-      yer(menu, { left: g.sol + S / 2 + 'px', bottom: alt + 8 + 'px', transform: 'translateX(-50%)' });
-      yer(imza, { right: g.sag + S / 2 + 'px', bottom: alt + 10 + 'px', transform: 'translateX(50%)' });
+      yer(ad, { left: kS + S / 2 + 'px', top: ust + 6 + 'px', transform: 'translateX(-50%) scale(.72)' });
+      yer(hac, { left: kS + (S - 130) / 2 + 'px', top: ort - 65 + 'px' });
+      yer(A, { right: kG + 8 + 'px', top: ort - 84 + 'px' });
+      yer(B, { right: kG + S - 84 + 'px', top: ort - 16 + 'px' });
+      yer(C, { right: kG + 14 + 'px', top: ort + 28 + 'px' });
+      yer(menu, { left: kS + S / 2 + 'px', bottom: alt + 8 + 'px', transform: 'translateX(-50%)' });
+      yer(imza, { right: kG + S / 2 + 'px', bottom: alt + 10 + 'px', transform: 'translateX(50%)' });
       vidalar.forEach((v, i) => yer(v, { left: (i % 2 ? vw - g.sag - 15 : g.sol + 6) + 'px', top: (i < 2 ? ust + 2 : vh - alt - 11) + 'px' }));
     }
     const sh = $('dkShare'); if (sh) { sh.style.left = kut.x + 6 + 'px'; sh.style.top = kut.y + 6 + 'px'; }
