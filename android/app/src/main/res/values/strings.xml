@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Demir Kağnı</string>
+    <string name="title_activity_main">Demir Kağnı</string>
+    <string name="package_name">com.anduv.demirkagni</string>
+    <string name="custom_url_scheme">com.anduv.demirkagni</string>
+</resources>
