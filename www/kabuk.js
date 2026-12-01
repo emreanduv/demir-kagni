@@ -10,7 +10,7 @@
   const CAP = window.Capacitor;
   const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   const plat = native ? CAP.getPlatform() : (/Electron/i.test(navigator.userAgent) ? 'steam' : /OculusBrowser|Quest/i.test(navigator.userAgent) ? 'quest' : 'web');
-  const APP_VER = '0.4.1';
+  const APP_VER = '0.5.0';
   const DESTEK = '__DESTEK_EPOSTA__';
   const SHARE_URL = 'https://emreanduv.github.io/demir-kagni/';
   const TAM_URUN = 'com.anduv.demirkagni.tamsurum';
@@ -31,10 +31,10 @@
       home: 'Ana menü', ok: 'Tamam', share: 'Arkadaşına öner', winShare: 'Zaferi paylaş', copied: 'Bağlantı kopyalandı',
       shareText: 'Demir Kağnı: kağnıyla bozkırda aksiyon! Bir Mr. Anduv! yapımı.', guideReset: 'Rehber baştan gösterilecek',
       guideAgain: 'Rehberi baştan göster', tam: '★ Tam Sürüm', restore: 'Satın alımı geri yükle', later: 'Sonra',
-      tamTtl: 'Tam Sürüm', tamTxt: 'İlk görevi bitirdin! Sonraki görevler Tam Sürüm ile açılır. Tek sefer öde, hepsi senin.',
+      tamTtl: 'Tam Sürüm', tamTxt: 'Serbest Savaş ve ilk görev her zaman açık. Karlı Geçit, Gece Baskını ve Tipi görevleri Tam Sürüm ile açılır. Tek sefer öde, hepsi senin.',
       tamBuy: 'Tam Sürümü al', tamOk: 'Tam Sürüm açıldı, teşekkürler!', tamNone: 'Satın alım bulunamadı', tamFail: 'Satın alım tamamlanmadı',
       rateTtl: 'Beğendin mi?', rateTxt: 'Demir Kağnı hoşuna gittiyse bir puan verir misin? Çok işimize yarar.', rateYes: '★ Puan ver', rateIdea: 'Önerim var', rateLater: 'Sonra',
-      helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p>
+      helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p><h3>Serbest Savaş ve Görevler</h3><p>Serbest Savaş her girişte yeni bir yol kurar; en iyi puanın saklanır. Görevler'de Birinci Bölüm'ün dört görevi sırayla açılır.</p>
 <h3>Dokunmatik</h3><p>Sol alttaki yön tuşlarıyla yürü ve nişan al (yukarı: yukarıya ateş, aşağı: çömel). Sağdaki tuşlar: <b>Ateş</b>, <b>Zıpla</b>, <b>Bomba</b>.</p>
 <h3>Klavye</h3><p><b>WASD</b> ya da <b>oklar</b>: yürü / nişan · <b>J</b> ya da <b>Z</b>: ateş · <b>K</b>, <b>X</b> ya da <b>Boşluk</b>: zıpla · <b>L</b> ya da <b>C</b>: bomba · <b>Enter</b>: onay · <b>Esc</b> ya da <b>P</b>: mola</p>
 <h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay</p>
@@ -52,10 +52,10 @@
       home: 'Main menu', ok: 'OK', share: 'Tell a friend', winShare: 'Share victory', copied: 'Link copied',
       shareText: 'Demir Kağnı: steppe action with a war cart! Made by Mr. Anduv!.', guideReset: 'Tips will show again',
       guideAgain: 'Show tips again', tam: '★ Full Version', restore: 'Restore purchase', later: 'Later',
-      tamTtl: 'Full Version', tamTxt: 'You finished the first mission! The next missions come with the Full Version. Pay once, keep it all.',
+      tamTtl: 'Full Version', tamTxt: 'Free Battle and the first mission are always open. Snowy Pass, Night Raid and Blizzard come with the Full Version. Pay once, keep it all.',
       tamBuy: 'Get Full Version', tamOk: 'Full Version unlocked, thank you!', tamNone: 'No purchase found', tamFail: 'Purchase not completed',
       rateTtl: 'Enjoying it?', rateTxt: 'If you like Demir Kağnı, would you rate it? It helps us a lot.', rateYes: '★ Rate', rateIdea: 'I have an idea', rateLater: 'Later',
-      helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p>
+      helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p><h3>Free Battle and Missions</h3><p>Free Battle builds a new road every time and keeps your best score. In Missions, the four missions of Chapter One unlock in order.</p>
 <h3>Touch</h3><p>Walk and aim with the pad at bottom left (up: shoot up, down: crouch). Right buttons: <b>Fire</b>, <b>Jump</b>, <b>Bomb</b>.</p>
 <h3>Keyboard</h3><p><b>WASD</b> or <b>arrows</b>: walk / aim · <b>J</b> or <b>Z</b>: fire · <b>K</b>, <b>X</b> or <b>Space</b>: jump · <b>L</b> or <b>C</b>: bomb · <b>Enter</b>: confirm · <b>Esc</b> or <b>P</b>: pause</p>
 <h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm</p>
@@ -154,7 +154,7 @@
   function askRate() { try { CAP.Plugins.InAppReview.requestReview(); } catch (e) {} save.rated = true; persist(); }
   function feedback() {
     const adres = DESTEK.indexOf('@') > 0 ? DESTEK : '';
-    const body = `Demir Kağnı ${APP_VER} · ${plat} · ${lang} · ${mi + 1}/${MISSIONS.length} · tam:${save.tam ? 1 : 0}\n\n`;
+    const body = `Demir Kağnı ${APP_VER} · ${plat} · ${lang} · ${typeof freeMode!=="undefined"&&freeMode ? "serbest" : (mi + 1) + "/" + NC} · tam:${save.tam ? 1 : 0}\n\n`;
     location.href = 'mailto:' + adres + '?subject=' + encodeURIComponent('Demir Kağnı · ' + t('feed')) + '&body=' + encodeURIComponent(body);
   }
 
@@ -186,7 +186,7 @@
   };
   const _menuAct = menuAct;
   menuAct = function (id) {
-    if (id === 'next' && !tamMi()) { btns = []; tamEkrani(() => _menuAct(id)); return; }
+    if ((id === 'next' || /^m[1-9]$/.test(id)) && !tamMi()) { btns = []; tamEkrani(() => _menuAct(id)); return; }
     return _menuAct(id);
   };
   addEventListener('keydown', e => {
@@ -247,7 +247,7 @@
   on('setFeed', () => feedback());
   on('setErase', () => {
     if (!eraseArm) { eraseArm = true; refresh(); setTimeout(() => { eraseArm = false; refresh(); }, 4000); return; }
-    try { localStorage.removeItem(KEY); } catch (e) {} location.reload();
+    try { Object.keys(localStorage).filter(k => k.indexOf('demirkagni') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload();
   });
   on('setOk', () => { $('dkOvSet').hidden = true; });
   on('hReset', () => { save.rh = []; persist(); toast(t('guideReset')); });
