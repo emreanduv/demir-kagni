@@ -809,7 +809,7 @@ function drawTitle(){tcam=(tcam+0.45)%3300;const cx=tcam;scene(cx);
  motes(cx);fgTufts(cx);post();g.fillStyle=lg(0,0,0,115,['rgba(15,6,0,0.65)','rgba(15,6,0,0)']);g.fillRect(0,0,W,115);
  logo(W/2,42);T(S('sub'),W/2,66,6.5,'#ffe9c0','center','#2a1006');
  btns=[{x:W/2-52,y:80,w:104,h:24,id:'start',label:S('start')}];drawBtn(btns[0],fr%50<40);
- rrect(W/2-92,H-21,184,14,7);g.fillStyle='rgba(15,6,0,0.6)';g.fill();T(S('made'),W/2,H-14,7,'#ffe9c0','center','#2a1006');T('v0.4.0',W-6,H-6,5,'#ddd','right','#000');}
+ rrect(W/2-92,H-21,184,14,7);g.fillStyle='rgba(15,6,0,0.6)';g.fill();T(S('made'),W/2,H-14,7,'#ffe9c0','center','#2a1006');T('v0.4.1',W-6,H-6,5,'#ddd','right','#000');}
 function drawSelect(){g.fillStyle=rg(W/2,H/2,10,260,['#3e1e0c','#120804']);g.fillRect(0,0,W,H);
  for(let x=0;x<W;x+=8){poly([x,0,x+4,4,x+8,0]);g.fillStyle='#8a1e12';g.fill();poly([x,H,x+4,H-4,x+8,H]);g.fill();poly([x+2,0,x+4,2,x+6,0]);g.fillStyle='#f3d58a';g.fill();poly([x+2,H,x+4,H-2,x+6,H]);g.fill();}
  T(S('choose'),W/2,17,9.5,'#f3d58a','center','#2a1006','b');btns=[];

@@ -10,7 +10,7 @@
   const CAP = window.Capacitor;
   const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   const plat = native ? CAP.getPlatform() : (/Electron/i.test(navigator.userAgent) ? 'steam' : /OculusBrowser|Quest/i.test(navigator.userAgent) ? 'quest' : 'web');
-  const APP_VER = '0.4.0';
+  const APP_VER = '0.4.1';
   const DESTEK = '__DESTEK_EPOSTA__';
   const SHARE_URL = 'https://emreanduv.github.io/demir-kagni/';
   const TAM_URUN = 'com.anduv.demirkagni.tamsurum';
