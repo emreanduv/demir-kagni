@@ -2,10 +2,10 @@
 # sürüm, derleme, TR/EN metinler, alt başlık, gizlilik/destek, ekran görüntüleri (iPhone 6.7" + iPad 13"), inceleme notu,
 # kategori (Oyun > Aksiyon, Macera), yaş derecelendirmesi, içerik hakları, fiyat (ücretsiz indirme), satış bölgeleri (Çin anakarası hariç),
 # uygulama içi satın alma "Tam Sürüm" (tek seferlik, 1,99 $; yerelleştirme, fiyat, bölgeler, inceleme görseli).
-# İNCELEMEYE GÖNDERMEZ: Uygulama Gizliliği formu, Tam Sürüm'ü sürüme iliştirmek ve "İncelemeye Gönder" Emre'nindir.
+# GONDER=1 ise (store/MAGAZA 2. satır "gonder") Tam Sürüm'le birlikte incelemeye gönderir; Uygulama Gizliliği formunun API'si yoktur.
 import jwt, time, json, os, glob, hashlib, urllib.request, urllib.error
 KID=os.environ['ASC_KEY_ID']; ISS=os.environ['ASC_ISSUER_ID']; BUNDLE=os.environ.get('BUNDLE','com.anduv.demirkagni')
-VER=os.environ['VERSION']; EKRAN=os.environ.get('EKRAN','1')=='1'
+VER=os.environ['VERSION']; GONDER=os.environ.get('GONDER')=='1'; EKRAN=os.environ.get('EKRAN','1')=='1'
 KEY=os.environ.get('P8') or open(os.path.expanduser(f'~/private_keys/AuthKey_{KID}.p8')).read()
 M=json.load(open('store/dk/metin.json')); URL=M['url']; DESTEK=M['destek']; VITRIN='https://emreanduv.github.io/demir-kagni/'
 log=[]; out={'adimlar':[]}
@@ -130,6 +130,12 @@ try:
     # --- inceleme notu
     rd=api('GET',f'v1/appStoreVersions/{VID}/appStoreReviewDetail')
     at={'notes':M['inceleme_notu'],'demoAccountRequired':False}
+    # iletişim: Emre'nin Malazgirt Akıncıları'na kendi girdiği bilgiler (değerler yazdırılmaz, depoya girmez)
+    for x in (api('GET','v1/apps/6822718671/appStoreVersions?limit=5') or {}).get('data',[]):
+        d=api('GET',f"v1/appStoreVersions/{x['id']}/appStoreReviewDetail")
+        a0=(d or {}).get('data') and d['data']['attributes']
+        if a0 and a0.get('contactPhone'):
+            at.update({k:a0[k] for k in ('contactFirstName','contactLastName','contactPhone','contactEmail') if a0.get(k)}); ok('inceleme iletişimi Malazgirt kaydından alındı'); break
     if rd and rd.get('data'): r=api('PATCH',f"v1/appStoreReviewDetails/{rd['data']['id']}",{'data':{'type':'appStoreReviewDetails','id':rd['data']['id'],'attributes':at}})
     else: r=api('POST','v1/appStoreReviewDetails',{'data':{'type':'appStoreReviewDetails','attributes':dict(at,contactFirstName='Emre',contactLastName='Anduv',contactEmail='emreanduvart@gmail.com'),'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
     if r is not None:
@@ -181,6 +187,21 @@ try:
         if not (rs and rs.get('data')):
             if yukle_dosya('v1/inAppPurchaseAppStoreReviewScreenshots','inAppPurchaseV2','inAppPurchases',IP,'store/dk/iap-inceleme.jpg','inAppPurchaseAppStoreReviewScreenshots'): ok('Tam Sürüm inceleme görseli')
         out['tam_surum_durum']=(api('GET',f'v2/inAppPurchases/{IP}') or {}).get('data',{}).get('attributes',{}).get('state')
+    # --- incelemeye gönder (yalnız store/MAGAZA ikinci satırı "gonder" ise; Emre'nin isteği, 2 Ara 2026)
+    if GONDER and iap:
+        st=(api('GET',f'v2/inAppPurchases/{IP}') or {}).get('data',{}).get('attributes',{}).get('state')
+        iok=st not in ('MISSING_METADATA','DEVELOPER_ACTION_NEEDED')
+        if st=='READY_TO_SUBMIT':
+            iok=api('POST','v1/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':IP}}}}}) is not None
+            if iok: ok('Tam Sürüm incelemeye eklendi')
+        if not iok: ok('Tam Sürüm eklenemedi; sürüm gönderilmedi')
+        else:
+            acik=[x for x in (api('GET',f'v1/reviewSubmissions?filter[app]={AID}&filter[platform]=IOS&limit=10') or {}).get('data',[]) if x['attributes']['state'] in ('READY_FOR_REVIEW','UNRESOLVED_ISSUES')]
+            RS=acik[0]['id'] if acik else ((api('POST','v1/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}}) or {}).get('data') or {}).get('id')
+            if RS:
+                items=(api('GET',f'v1/reviewSubmissions/{RS}/items') or {}).get('data',[])
+                if not items: api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
+                if api('PATCH',f'v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}}) is not None: ok('İNCELEMEYE GÖNDERİLDİ')
     out['son']=[x['attributes']['versionString']+' '+x['attributes']['appStoreState'] for x in api('GET',f'v1/apps/{AID}/appStoreVersions?filter[platform]=IOS&limit=3')['data']]
 finally:
     bitir()

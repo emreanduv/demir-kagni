@@ -1,4 +1,4 @@
-name: App Store sayfasını hazırla (incelemeye göndermez)
+name: App Store sayfasını hazırla (2. satır "gonder" ise incelemeye gönderir)
 on:
   workflow_dispatch:
     inputs:
@@ -24,7 +24,8 @@ jobs:
           VERSION_IN: ${{ inputs.version }}
         run: |
           V="$VERSION_IN"; [ -n "$V" ] || V=$(head -1 store/MAGAZA)
-          VERSION="$V" python3 araclar/asc_magaza.py
+          G=0; sed -n 2p store/MAGAZA | grep -qi gonder && G=1
+          VERSION="$V" GONDER="$G" python3 araclar/asc_magaza.py
       - name: Durumu durum-magaza dalına yaz
         if: always()
         run: |
