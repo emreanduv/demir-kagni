@@ -157,7 +157,7 @@ try:
     if iaps: iap=iaps[0]
     else:
         r=api('POST','v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':I['name'],'productId':PID,'inAppPurchaseType':'NON_CONSUMABLE','familySharable':False,
-              'reviewNote':'Unlocks missions 2-4 (Snowy Pass, Night Raid, Blizzard). Tap a locked mission in MISSIONS, or open Settings (gear) > Full Version. Restore purchase is in Settings.'},
+              'reviewNote':'Unlocks stages 5-1923. Tap a stage from 5 on in CAMPAIGN, or open Settings (gear) > Full Version. Restore purchase is in Settings.'},
               'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})
         iap=r and r['data']
     if iap:
