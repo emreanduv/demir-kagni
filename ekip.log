@@ -1,0 +1,9 @@
+derleme: 12 VALID
+✓ iç grup var: Ekip
+ekip kullanıcısı: 1
+testçi Emre 409 {
+  "errors" : [ {
+    "id" : "00e232e4-c5d1-434d-90e5-8d90028d86a2",
+    "status" : "409",
+    "code" : "STATE_ERROR",
+    "title" : "The request cannot be ful
