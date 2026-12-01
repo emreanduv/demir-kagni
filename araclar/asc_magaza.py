@@ -15,7 +15,7 @@ def api(m,p,b=None):
     r=urllib.request.Request('https://api.appstoreconnect.apple.com/'+p,method=m,data=json.dumps(b).encode() if b is not None else None,headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'})
     try:
         with urllib.request.urlopen(r) as f: t=f.read(); return json.loads(t) if t else {}
-    except urllib.error.HTTPError as e: msg=f'{m} {p} -> {e.code} {e.read().decode()[:700]}'; log.append(msg); print('✗',msg); return None
+    except urllib.error.HTTPError as e: msg=f'{m} {p} -> {e.code} {e.read().decode()[:4000]}'; log.append(msg); print('✗',msg); return None
 def hepsi(p):
     res=[]
     while p:
@@ -60,7 +60,7 @@ try:
         if b or not bs and i>3: break
         time.sleep(30)
     if b:
-        api('PATCH',f"v1/builds/{b['id']}",{'data':{'type':'builds','id':b['id'],'attributes':{'usesNonExemptEncryption':False}}})
+        if b['attributes'].get('usesNonExemptEncryption') is None: api('PATCH',f"v1/builds/{b['id']}",{'data':{'type':'builds','id':b['id'],'attributes':{'usesNonExemptEncryption':False}}})
         if api('PATCH',f'v1/appStoreVersions/{VID}/relationships/build',{'data':{'type':'builds','id':b['id']}}) is not None: ok(f"derleme {VER} ({b['attributes']['version']}) bağlandı")
     else: log.append(f'{VER} sürümünün VALID derlemesi yok')
 
@@ -74,16 +74,22 @@ try:
     ar=api('GET',f'v1/appInfos/{IID}/ageRatingDeclaration')
     if ar and ar.get('data'):
         AR=ar['data']['id']; mevcut=ar['data']['attributes']; yas_ok=0
-        CEVAP={'alcoholTobaccoOrDrugUseOrReferences':'NONE','contests':'NONE','gamblingSimulated':'NONE','horrorOrFearThemes':'NONE',
+        ENUM={'alcoholTobaccoOrDrugUseOrReferences':'NONE','contests':'NONE','gamblingSimulated':'NONE','horrorOrFearThemes':'NONE',
                'matureOrSuggestiveThemes':'NONE','medicalOrTreatmentInformation':'NONE','profanityOrCrudeHumor':'NONE',
                'sexualContentGraphicAndNudity':'NONE','sexualContentOrNudity':'NONE','violenceCartoonOrFantasy':'FREQUENT_OR_INTENSE',
-               'violenceRealistic':'NONE','violenceRealisticProlongedGraphicOrSadistic':'NONE','gunsOrOtherWeapons':'FREQUENT_OR_INTENSE',
-               'gambling':False,'unrestrictedWebAccess':False,'lootBox':False,'messagingAndChat':False,'userGeneratedContent':False,
-               'advertising':False,'ageAssurance':False,'healthOrWellnessTopics':False,'parentalControls':False}
-        for k,val in CEVAP.items():
-            if k not in mevcut: continue
-            if api('PATCH',f'v1/ageRatingDeclarations/{AR}',{'data':{'type':'ageRatingDeclarations','id':AR,'attributes':{k:val}}}) is not None: yas_ok+=1
-        out['yas_alanlari']=sorted(mevcut.keys()); ok(f'yaş derecelendirmesi: {yas_ok} cevap (çizgi film şiddeti ve silah sık; gerçekçi şiddet, kumar, sohbet yok)')
+               'violenceRealistic':'NONE','violenceRealisticProlongedGraphicOrSadistic':'NONE','gunsOrOtherWeapons':'FREQUENT_OR_INTENSE'}
+        ATLA={'ageRatingOverride','ageRatingOverrideV2','developerAgeRatingInfoUrl','gracRatingClassificationNumber','kidsAgeBand','koreaAgeRatingOverride'}
+        at={k:(ENUM[k] if k in ENUM else False) for k in mevcut if k not in ATLA}
+        import re as _re
+        for deneme in range(6):
+            n0=len(log); r=api('PATCH',f'v1/ageRatingDeclarations/{AR}',{'data':{'type':'ageRatingDeclarations','id':AR,'attributes':at}})
+            if r is not None: yas_ok=len(at); break
+            hata=' '.join(log[n0:]); bad=set(_re.findall(r'"pointer" : "/data/attributes/(\w+)"',hata))
+            if not bad: break
+            for k in bad:
+                if k not in at: continue
+                at[k]= 'NONE' if isinstance(at[k],bool) else (False if k not in ENUM else at[k])
+        out['yas_alanlari']=sorted(mevcut.keys()); out['yas_cevap']=at if yas_ok else None; ok(f'yaş derecelendirmesi: {yas_ok} cevap (çizgi film şiddeti ve silah sık; gerçekçi şiddet, kumar, sohbet yok)')
     ils=api('GET',f'v1/appInfos/{IID}/appInfoLocalizations')['data']
     if not any(l['attributes']['locale'].startswith('en') for l in ils):
         r=api('POST','v1/appInfoLocalizations',{'data':{'type':'appInfoLocalizations','attributes':{'locale':'en-US','name':AD,'subtitle':M['en']['subtitle'],'privacyPolicyUrl':URL},'relationships':{'appInfo':{'data':{'type':'appInfos','id':IID}}}}})
