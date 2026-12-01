@@ -227,7 +227,7 @@ function toLogical(e){const r=cv.getBoundingClientRect();return{x:((e.clientX-r.
 cv.addEventListener('pointerdown',e=>{ensureAudio();tap=toLogical(e);});
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=toLogical(e);btns.forEach((b,i)=>{if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)msel=i;});});
 let padOn=false;const prevTK={};
-function padTouch(e){ensureAudio();if(!padOn)return;e.preventDefault();for(const k of KEYS)TK[k]=0;for(const t of e.touches){const el=document.elementFromPoint(t.clientX,t.clientY);const b=el&&el.closest?el.closest('[data-k]'):null;if(b){if(!TK[b.dataset.k]&&!prevTK[b.dataset.k])KP[b.dataset.k]=1;TK[b.dataset.k]=1;}}for(const k of KEYS)prevTK[k]=TK[k];document.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',!!TK[b.dataset.k]));}
+function padTouch(e){ensureAudio();if(!padOn)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,a,input,label,select,#dkCoach,[id^="dkOv"],#rateBox,#mute'))return;e.preventDefault();for(const k of KEYS)TK[k]=0;for(const t of e.touches){const el=document.elementFromPoint(t.clientX,t.clientY);const b=el&&el.closest?el.closest('[data-k]'):null;if(b){if(!TK[b.dataset.k]&&!prevTK[b.dataset.k])KP[b.dataset.k]=1;TK[b.dataset.k]=1;}}for(const k of KEYS)prevTK[k]=TK[k];document.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',!!TK[b.dataset.k]));}
 ['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>document.addEventListener(ev,padTouch,{passive:false}));
 
 // ====== durum ======
