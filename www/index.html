@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="his.js"></script>
+<script src="titresim.js"></script><script src="oyun-kolu.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Demir Kağnı — Prototip</title>
@@ -250,7 +251,7 @@ function loadMission(i){mi=i;const M=MISSIONS[i],c=CH[heroI];PLATS=M.plats;SPAWN
  enemies=SPAWN.map(s=>mkE(s[0],s[1],s[2]));prisoners=PRIS.map(p=>({x:p[0],drop:p[1],hoca:!!p[2],fr:false,t:0,anim:0,say:''}));
  V=mkV(M.veh);B=null;bossOn=false;banner=null;shakeT=0;shakeM=0;winT=0;playT=0;}
 const tBox=()=>P.inV?V:P;
-function shake(t,m){shakeT=Math.max(shakeT,t);shakeM=Math.max(shakeM,m);}
+function shake(t,m){shakeT=Math.max(shakeT,t);shakeM=Math.max(shakeM,m);if(m>=4||t>=14)His.dur(.1);else if(t>=8)His.dur(.05);}
 function spark(x,y){for(let i=0;i<4;i++)parts.push({x,y,vx:rnd(-1.5,1.5),vy:rnd(-1.5,.5),life:8,max:8,k:'spark',s:1});}
 function bul(x,y,vx,vy,f,d,k,life=90){bullets.push({x,y,vx,vy,f,d,k,life,w:k==='f'?6:4,h:k==='f'?6:k==='e'||k==='eb'?4:3,hs:k==='f'?new Set():null});}
 
@@ -962,7 +963,7 @@ function caveFX(){g.save();g.globalCompositeOperation='multiply';g.fillStyle='rg
  for(let x=120;x<MISSIONS[mi].arena+W;x+=210){const sx=x-camR;if(sx<-50||sx>W+50)continue;const fl=0.85+0.15*Math.sin(fr*0.2+x);glow(sx,GY-70,40,'255,170,80',0.55*fl);}
  if(!P.dead){const tb=tBox();glow(tb.x-camR+7,tb.y+10,60,'255,200,140',0.45);}for(const b of bullets)glow(b.x-camR,b.y,8,'255,210,140',0.6);for(const p of parts)if(p.k==='fire'||p.k==='flash')glow(p.x-camR,p.y,p.s*3,'255,160,60',0.4);g.restore();
  for(let x=120;x<MISSIONS[mi].arena+W;x+=210){const sx=x-camR;if(sx<-20||sx>W+20)continue;ln(sx,GY-86,sx,GY-76,'#2a1a10',0.8);rrect(sx-3,GY-77,6,8,1.5);fs(rg(sx,GY-73,0,5,['#fff4c0','#e09040']),OL,0.4);}}
-function drawPlay(){camR=cam.x;const sx=shakeT>0?rnd(-shakeM,shakeM):0,sy=shakeT>0?rnd(-shakeM,shakeM):0;
+function drawPlay(){camR=cam.x;const _o=His.ofsetDeger(shakeT,12,shakeM*1.6+1),sx=_o.x,sy=_o.y;
  const th=MISSIONS[mi].theme,SN=MISSIONS[mi].sen;g.save();g.translate(sx,sy);if(SN==='tren'){drawWorldBG(camR+fr*5,th);drawTrain(camR);}else if(SN==='yeralti'){drawWorldBG(camR,th);drawCave(camR);drawGroundAt(camR);}else{drawWorldBG(camR,th);drawMill(camR);drawHousesAt(camR,mi);lanterns(camR,th);drawGroundAt(camR);}drawPlatsAt(camR,mi);
  for(const p of prisoners)drawPr(p);drawItems();if(V&&!V.occ)drawV();drawEnemies();drawBoss();drawPlayer();if(V&&V.occ)drawV();drawFX();if(SN!=='yeralti'){if(th==='kar')snowfall(camR);else motes(camR);if(SN!=='tren')fgTufts(camR,th);}
  g.restore();post(th);const MM=MISSIONS[mi];if(MM.gece)nightFX();if(MM.tipi)tipiFX();if(SN==='yeralti')caveFX();if(SN==='tren'){g.strokeStyle='rgba(255,255,255,0.18)';g.lineWidth=0.6;for(let i=0;i<10;i++){const y=(i*37)%H,x=((i*97-fr*14)%(W+60)+W+60)%(W+60)-30;g.beginPath();g.moveTo(x,y);g.lineTo(x+26,y);g.stroke();}}drawHUD();}
@@ -1045,7 +1046,7 @@ function draw(){g.setTransform(BS,0,0,BS,0,0);g.globalAlpha=1;g.globalCompositeO
  if(state==='lang')drawLang();else if(state==='title')drawTitle();else if(state==='select')drawSelect();else if(state==='mlist')drawMList();else if(state==='intro'){btns=[];drawIntro();}else if(state==='card'){btns=[];drawCard();}else if(state==='play'){btns=[];drawPlay();}else drawEnd(state==='win');
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(buf,0,0,buf.width,buf.height,ox,oy,W*scale,HT*scale);flushT();}
 let last=performance.now(),acc=0;
-function frame(now){acc+=Math.min(100,now-last);last=now;let n=0;while(acc>=1000/60&&n<4){update();acc-=1000/60;n++;}if(n===4)acc=0;draw();requestAnimationFrame(frame);}
+function frame(now){acc+=Math.min(100,now-last);last=now;let n=0;while(acc>=1000/60&&n<4){if(!His.durdu())update();acc-=1000/60;n++;}if(n===4)acc=0;draw();requestAnimationFrame(frame);}
 parts=[];applyLang();
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('20px Bungee','ıİşŞğĞçÇöÖüÜ'),document.fonts.load('800 20px Rubik','ıİşŞğĞçÇöÖüÜ'),document.fonts.load('500 20px Rubik','ıİşŞğĞçÇöÖüÜ')]).then(()=>{HCS={};SIGN=null;}).catch(()=>{});}
 requestAnimationFrame(frame);
