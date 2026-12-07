@@ -27,3 +27,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^demirkagni_v1$/,
   renk: { zemin: '#1c1611', yazi: '#f2e8d6', vurgu: '#d39a3c' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'demirkagni', dil: () => { try { return lang === 'en' ? 'en' : 'tr'; } catch (e) { return 'tr'; } }, ayarSatiri: '#setHelp', renk: { zemin: '#1c1611', yazi: '#f2e8d6', vurgu: '#d39a3c' } });
