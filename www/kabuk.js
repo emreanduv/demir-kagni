@@ -195,6 +195,10 @@
     if (ovOpen()) { OVS.forEach(id => $(id).hidden = true); return; }
     if (state !== 'lang') ayarAc();
   });
+  /* Arka plana geçince oyun kendiliğinden molaya girer (G128) */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && (state === 'play' || state === 'intro' || state === 'card') && !ovOpen()) ayarAc();
+  });
 
   /* ---------- görünürlük ---------- */
   let sonDurum = '';
