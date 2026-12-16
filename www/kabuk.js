@@ -26,7 +26,7 @@
   /* ---------- metinler ---------- */
   const TX = {
     tr: {
-      set: 'Ayarlar', pause: 'Mola', resume: 'Devam', lang: 'Dil: Türkçe', music: 'Müzik', on: 'açık', off: 'kapalı',
+      set: 'Ayarlar', pause: 'Mola', resume: 'Devam', lang: 'Dil: Türkçe', music: 'Müzik', on: 'açık', off: 'kapalı', disMz: 'Kendi müziğim', mzOto: 'Otomatik', mzHep: 'Her zaman',
       help: 'Nasıl Oynanır', rate: '★ Puan ver', feed: 'Bize yaz', erase: 'Verilerimi sil', eraseSure: 'Emin misin? Bir daha dokun',
       home: 'Ana menü', ok: 'Tamam', share: 'Arkadaşına öner', winShare: 'Zaferi paylaş', copied: 'Bağlantı kopyalandı',
       shareText: 'Demir Kağnı: kağnıyla bozkırda aksiyon! Bir Mr. Anduv! yapımı.', guideReset: 'Rehber baştan gösterilecek',
@@ -38,8 +38,9 @@
 <h3>Dokunmatik</h3><p>Sol alttaki yön tuşlarıyla yürü ve nişan al (yukarı: yukarıya ateş, aşağı: çömel). Sağdaki tuşlar: <b>Ateş</b>, <b>Zıpla</b>, <b>Bomba</b>.</p>
 <h3>Klavye</h3><p><b>WASD</b> ya da <b>oklar</b>: yürü / nişan · <b>J</b> ya da <b>Z</b>: ateş · <b>K</b>, <b>X</b> ya da <b>Boşluk</b>: zıpla · <b>L</b> ya da <b>C</b>: bomba · <b>Enter</b>: onay · <b>Esc</b> ya da <b>P</b>: mola</p>
 <h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay</p>
-<h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p>`,
+<h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p><h3>Kendi müziğin</h3><p>Spotify ya da YouTube’da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, top ve tüfek sesleri müziğinle birlikte çalar. Ayarlar › Kendi müziğim › Her zaman ile ezgi hep kapalı kalır.</p>`,
       tips: {
+        muzik: 'Kendi müziğin: Spotify ya da YouTube’da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, top ve tüfek sesleri müziğinle birlikte çalar. Ayarlar › Kendi müziğim › Her zaman ile ezgi hep kapalı kalır.',
         kontrol: 'Sağa doğru yürü! Ateş ile vur, Zıpla ile engelleri aş.',
         esir: 'Bağlı bir esir! Yanına gidip ipini kes; sana bir armağan bırakır.',
         arac: 'Kağnı! Yanına git ve <b>aşağı</b> bas, içine bin. Topu ağır vurur.',
@@ -47,7 +48,7 @@
       },
     },
     en: {
-      set: 'Settings', pause: 'Paused', resume: 'Resume', lang: 'Language: English', music: 'Music', on: 'on', off: 'off',
+      set: 'Settings', pause: 'Paused', resume: 'Resume', lang: 'Language: English', music: 'Music', on: 'on', off: 'off', disMz: 'My own music', mzOto: 'Auto', mzHep: 'Always',
       help: 'How to Play', rate: '★ Rate', feed: 'Send feedback', erase: 'Delete my data', eraseSure: 'Sure? Tap again',
       home: 'Main menu', ok: 'OK', share: 'Tell a friend', winShare: 'Share victory', copied: 'Link copied',
       shareText: 'Demir Kağnı: steppe action with a war cart! Made by Mr. Anduv!.', guideReset: 'Tips will show again',
@@ -59,8 +60,9 @@
 <h3>Touch</h3><p>Walk and aim with the pad at bottom left (up: shoot up, down: crouch). Right buttons: <b>Fire</b>, <b>Jump</b>, <b>Bomb</b>.</p>
 <h3>Keyboard</h3><p><b>WASD</b> or <b>arrows</b>: walk / aim · <b>J</b> or <b>Z</b>: fire · <b>K</b>, <b>X</b> or <b>Space</b>: jump · <b>L</b> or <b>C</b>: bomb · <b>Enter</b>: confirm · <b>Esc</b> or <b>P</b>: pause</p>
 <h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm</p>
-<h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p>`,
+<h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p><h3>Your own music</h3><p>Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet while cannon and rifle sounds mix with yours. Settings › My own music › Always keeps the tune off for good.</p>`,
       tips: {
+        muzik: 'Your own music: Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet while cannon and rifle sounds mix with yours. Settings › My own music › Always keeps the tune off for good.',
         kontrol: 'Walk to the right! Fire to shoot, Jump to clear obstacles.',
         esir: 'A captive! Walk up and cut the rope; they will leave you a gift.',
         arac: 'A war cart! Walk up and press <b>down</b> to climb in. Its cannon hits hard.',
@@ -105,7 +107,7 @@
 <div class="dk-ov" id="dkOvSet" hidden><div class="dk-p"><h2 id="dkSetTtl"></h2>
  <div class="dk-g">
   <button id="dkResume" type="button"></button><button id="dkHome" type="button" class="ikinci"></button>
-  <button id="setLang" type="button" class="ikinci"></button><button id="setMusic" type="button" class="ikinci"></button>
+  <button id="setLang" type="button" class="ikinci"></button><button id="setMusic" type="button" class="ikinci"></button><button id="setDisMz" type="button" class="ikinci"></button>
   <button id="setHelp" type="button" class="ikinci"></button><button id="setRate" type="button" class="ikinci"></button>
   <button id="setTam" type="button"></button><button id="setRestore" type="button" class="ikinci"></button>
   <button id="setFeed" type="button" class="ikinci"></button><button id="setErase" type="button" class="tehlike"></button>
@@ -168,6 +170,7 @@
     if (coachSoft) { if (P.x > kontrolX + 110) { coachSoft = false; coachHide(); markSeen('kontrol'); } return; }
     if (!seen('kontrol')) { coachSoft = true; kontrolX = P.x; $('dkCoachTxt').innerHTML = t('tips').kontrol; $('dkCoachOk').hidden = true; $('dkCoach').classList.add('soft'); $('dkCoach').hidden = false; return; }
     if (fr % 10) return;
+    if (!seen('muzik') && window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()) return showTip('muzik');
     if (bossOn && !seen('boss')) return showTip('boss');
     if (V && !V.dead && !V.occ && !seen('arac') && ekranda(V.x)) return showTip('arac');
     if (!seen('esir') && prisoners && prisoners.some(p => !p.fr && ekranda(p.x))) return showTip('esir');
@@ -216,6 +219,7 @@
     $('dkHome').textContent = t('home'); $('dkHome').hidden = !playing;
     $('setLang').textContent = t('lang');
     $('setMusic').textContent = t('music') + ': ' + (MUS.on ? t('on') : t('off'));
+    { const k = window.SesKurtarici; $('setDisMz').hidden = !(k && k.disMuzikAyar); if (k && k.disMuzikAyar) $('setDisMz').textContent = t('disMz') + ': ' + (k.disMuzikAyar() === 'acik' ? t('mzHep') : t('mzOto')); }
     $('setHelp').textContent = t('help');
     $('setRate').textContent = t('rate'); $('setRate').hidden = !canRate();
     $('setTam').textContent = t('tam'); $('setTam').hidden = !satisVar() || save.tam;
@@ -245,6 +249,8 @@
   on('dkHome', () => { $('dkOvSet').hidden = true; coachHide(); coachSoft = false; state = 'title'; msel = 0; btns = []; });
   on('setLang', () => { lang = lang === 'tr' ? 'en' : 'tr'; try { applyLang(); HCS = {}; SIGN = null; } catch (e) {} refresh(); });
   on('setMusic', () => { toggleMusic(); refresh(); });
+  // Kendi müziğinle oyna (G140): Otomatik = Spotify/YouTube çalıyorsa ezgi susar; Her zaman = ezgi hiç çalmaz
+  on('setDisMz', () => { const k = window.SesKurtarici; if (k && k.disMuzikAyar) k.disMuzikAyar(k.disMuzikAyar() === 'acik' ? 'oto' : 'acik'); refresh(); });
   on('setHelp', () => { retSet = true; $('dkOvSet').hidden = true; refresh(); $('dkOvHelp').hidden = false; });
   on('setRate', () => askRate());
   on('setTam', () => { $('dkOvSet').hidden = true; tamEkrani(null); });

@@ -171,7 +171,7 @@ let mi=0,PLATS=MISSIONS[0].plats,SPAWN=MISSIONS[0].spawn,PRIS=MISSIONS[0].pris,H
 // ====== ses ======
 let AC=null,NB=null,master=null;
 // Ses kilidi: iPhone sessiz anahtarı açıkken Web Audio susar; audioSession 'playback' (iOS 17+) bunu aşar. Kilit dokunuşun sonunda (touchend/click) da açılır, boş bir tampon çalınır.
-function ensureAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}
+function ensureAudio(){try{if(navigator.audioSession&&!(window.SesKurtarici&&SesKurtarici.disMuzik)&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}/* v4 varsa oturum türünü ses-kurtarici yönetir (G140: Spotify durmasın) */
 try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0.32;master.connect(AC.destination);NB=AC.createBuffer(1,AC.sampleRate*0.6,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
 if(AC.state!=='running'){AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);}}catch(e){AC=null;}}
 ['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!AC||AC.state!=='running')ensureAudio();},{passive:true,capture:true}));
@@ -212,7 +212,7 @@ function schedStep(T,st,t,sd){const m=T.mel[st];if(m!==null){let n=1;while(n<4&&
  if(st%4===0){const b=T.bass[(st/4|0)%T.bass.length];mBass(dfreq(T,b)/4,t,sd*3.6);}
  const d=T.drum[st%T.drum.length];if(d)mDrum(d,t);}
 function setTrack(n){if(MUS.track===n)return;MUS.track=n;MUS.step=0;MUS.next=AC?AC.currentTime+0.06:0;}
-function musicTick(){if(!AC||AC.state!=='running'||!MUS.track||!MUS.on)return;try{const T=TRACKS[MUS.track],sd=60/T.bpm/4;if(MUS.next<AC.currentTime-0.25)MUS.next=AC.currentTime+0.03;while(MUS.next<AC.currentTime+0.15){schedStep(T,MUS.step,MUS.next,sd);MUS.next+=sd;MUS.step=(MUS.step+1)%T.mel.length;}}catch(e){}}
+function musicTick(){if(!AC||AC.state!=='running'||!MUS.track||!MUS.on||(window.SesKurtarici&&SesKurtarici.disMuzik&&SesKurtarici.disMuzik()))return;/* G140: dış müzikte ezgi susar */try{const T=TRACKS[MUS.track],sd=60/T.bpm/4;if(MUS.next<AC.currentTime-0.25)MUS.next=AC.currentTime+0.03;while(MUS.next<AC.currentTime+0.15){schedStep(T,MUS.step,MUS.next,sd);MUS.next+=sd;MUS.step=(MUS.step+1)%T.mel.length;}}catch(e){}}
 function toggleMusic(){MUS.on=!MUS.on;if(AC&&MUS.gain)MUS.gain.gain.value=MUS.on?0.55:0;const m=document.getElementById('mute');if(m)m.style.opacity=MUS.on?1:0.4;if(MUS.on&&AC)MUS.next=AC.currentTime+0.05;}
 document.getElementById('mute').addEventListener('pointerdown',e=>{e.stopPropagation();const ilk=!AC||AC.state!=='running';ensureAudio();if(ilk&&MUS.on)return;toggleMusic();});
 document.getElementById('mute').addEventListener('touchstart',e=>{e.stopPropagation();},{passive:true});
