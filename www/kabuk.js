@@ -136,7 +136,9 @@
   /* ---------- Tam Sürüm (G70) ---------- */
   const NP = () => CAP && CAP.Plugins && CAP.Plugins.NativePurchases;
   const satisVar = () => (native && (plat === 'ios' || plat === 'android')) || !!window.__TAM_TEST;
-  const tamMi = () => !satisVar() || !!save.tam;
+  // web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js)
+  const webKilit = () => !!(window.WebKilit && WebKilit.var());
+  const tamMi = () => !(satisVar() || webKilit()) || !!save.tam;
   // 23 kuralı (G142): sınır ilk hesaplandığında kaydedilir; h = ulaşılan en yüksek bölüm (1'den sayılır)
   const tamSinir = () => { if (!save.sinir23) { const h = (typeof PROG !== 'undefined' ? PROG.acik : 0) + 1; save.sinir23 = 23 * Math.max(1, Math.ceil(h / 23)); persist(); } return save.sinir23; };
   let tamSonra = null, tamFiyat = '';
@@ -144,7 +146,7 @@
   async function tamFiyatOku() { if (!NP()) return ''; try { const r = await NP().getProducts({ productIdentifiers: [TAM_URUN], productType: 'inapp' }); return (r && r.products && r.products[0] && r.products[0].priceString) || ''; } catch (e) { return ''; } }
   async function tamSatinAl() { if (!NP()) return false; try { const r = await NP().purchaseProduct({ productIdentifier: TAM_URUN, productType: 'inapp', quantity: 1 }); if (r && r.transactionId) { tamAc(); return true; } } catch (e) {} return false; }
   async function tamGeriYukle() { if (!NP()) return false; try { try { await NP().restorePurchases(); } catch (e) {} const r = await NP().getPurchases({ productType: 'inapp' }); if (((r && r.purchases) || []).some(p => p.productIdentifier === TAM_URUN)) { tamAc(); return true; } } catch (e) {} return false; }
-  function tamEkrani(sonra) { tamSonra = sonra || null; refresh(); $('dkOvTam').hidden = false; tamFiyatOku().then(p => { if (p) { tamFiyat = p; refresh(); } }); }
+  function tamEkrani(sonra) { if (webKilit()) { WebKilit.ac({ n: tamSinir(), dil: lang, play: '' }); return; } tamSonra = sonra || null; refresh(); $('dkOvTam').hidden = false; tamFiyatOku().then(p => { if (p) { tamFiyat = p; refresh(); } }); }
   function tamKapat(acildi) { $('dkOvTam').hidden = true; const s = tamSonra; tamSonra = null; if (acildi && s) s(); }
 
   /* ---------- paylaş, puan, görüş ---------- */
