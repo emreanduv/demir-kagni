@@ -985,7 +985,7 @@ function drawTitle(){tcam=(tcam+0.45)%3300;const cx=tcam;scene(cx);
 function drawMList(){g.fillStyle=rg(W/2,H/2,10,260,['#3e1e0c','#120804']);g.fillRect(0,-DOFF,W,H+DOFF);if(mpage<0)mpage=Math.floor(PROG.acik/4);
  const b0=mpage*4,y=yerOf(b0),ad=b0<4?(lang==='en'?'VILLAGE ROAD':'İLK SEFER'):(lang==='en'?y[2]:y[1]).toLocaleUpperCase(lang==='en'?'en':'tr');
  T(S('chapter')+' '+(mpage+1)+'  ·  '+ad,W/2,26,8.5,'#f3d58a','center','#2a1006','b');T(S('pick'),W/2,37,5.5,'#d79a4a','center',null,'b');btns=[];
- const tam=!window.__kabuk||window.__kabuk.tamMi(),SNR=window.__kabuk&&window.__kabuk.tamSinir?window.__kabuk.tamSinir():23,NB=8;
+ const tam=!window.__kabuk||window.__kabuk.tamMi(),SNR=window.__kabuk&&window.__kabuk.tamSinir?window.__kabuk.tamSinir():38,NB=8;
  btns.push({x:4,y:92,w:22,h:30,id:'pp',label:'◀︎'});
  for(let k=0;k<4;k++){const n=b0+k;if(n>=TOPLAM)break;const x=32+k*82,yy=44,w=76,h=118,sel=(k+1)===msel%NB,acik=n<=PROG.acik,M=lvMeta(n);btns.push({x,y:yy,w,h,id:'m'+n});
   if(sel)glow(x+w/2,yy+h/2,70,'255,160,60',0.3);rrect(x,yy,w,h,5);fs(lg(0,yy,0,yy+h,M.theme==='kar'||M.theme==='van'?['#2a3a5a','#121a2a']:M.gece?['#1a1e3a','#0a0c18']:['#6e3416','#2a1208']),sel?'#f3d58a':'#7a5a3a',sel?1:0.6);

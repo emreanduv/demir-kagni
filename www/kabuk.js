@@ -2,7 +2,7 @@
    Bütün oyunlarımızdaki standart (CLAUDE.md "Test geri bildirim standardı"):
    rehber kartları, Nasıl Oynanır, Ayarlar (dil, müzik, ★ Puan ver, Bize yaz, Verilerimi sil),
    Arkadaşına öner / zafer paylaş, uygulama içi puan (en çok 2 kez, yalnız başarıdan sonra),
-   Tam Sürüm (G70 + G142: ilk 23 bölüm ücretsiz, daha ilerdeki satın almamış oyuncu için bir sonraki 23 katında kilit; devamı uygulama içi tek seferlik), ekran uyanık (G75), Esc/P mola.
+   Tam Sürüm (G70 + G142: ilk 38 bölüm ücretsiz, daha ilerdeki satın almamış oyuncu için bir sonraki 38 katında kilit; devamı uygulama içi tek seferlik), ekran uyanık (G75), Esc/P mola.
    Oyunun kendi değişkenlerine (state, lang, mi, P, V, prisoners, bossOn, cam) aynı sayfadaki betikten ulaşır.
    Destek adresi derlemede GitHub değişkeni DESTEK_EPOSTA'dan yazılır (__DESTEK_EPOSTA__ yer tutucusu). */
 (function () {
@@ -31,7 +31,7 @@
       home: 'Ana menü', ok: 'Tamam', share: 'Arkadaşına öner', winShare: 'Zaferi paylaş', copied: 'Bağlantı kopyalandı',
       shareText: 'Demir Kağnı: kağnıyla bozkırda aksiyon! Bir Mr. Anduv! yapımı.', guideReset: 'Rehber baştan gösterilecek',
       guideAgain: 'Rehberi baştan göster', tam: '★ Tam Sürüm', restore: 'Satın alımı geri yükle', later: 'Sonra',
-      tamTtl: 'Tam Sürüm', tamTxt: 'İlk 23 bölüm ve Serbest Savaş her zaman açık. 1923 bölümün kalanı, bütün seferler ve dünyalar Tam Sürüm ile açılır. Tek sefer öde, hepsi senin.',
+      tamTtl: 'Tam Sürüm', tamTxt: 'İlk 38 bölüm ve Serbest Savaş her zaman açık. 1923 bölümün kalanı, bütün seferler ve dünyalar Tam Sürüm ile açılır. Tek sefer öde, hepsi senin.',
       tamBuy: 'Tam Sürümü al', tamOk: 'Tam Sürüm açıldı, teşekkürler!', tamNone: 'Satın alım bulunamadı', tamFail: 'Satın alım tamamlanmadı',
       rateTtl: 'Beğendin mi?', rateTxt: 'Demir Kağnı hoşuna gittiyse bir puan verir misin? Çok işimize yarar.', rateYes: '★ Puan ver', rateIdea: 'Önerim var', rateLater: 'Sonra',
       helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p><h3>Serbest Savaş ve Seferler</h3><p>Serbest Savaş her girişte yeni bir yol kurar; en iyi puanın saklanır. Seferler'de 1923 bölüm sırayla açılır: her sefer 4 bölüm, sonunda dev bir düşman. Kapadokya'dan Van Gölü'ne, Ilgaz'dan Sarıkamış'a.</p>
@@ -53,7 +53,7 @@
       home: 'Main menu', ok: 'OK', share: 'Tell a friend', winShare: 'Share victory', copied: 'Link copied',
       shareText: 'Demir Kağnı: steppe action with a war cart! Made by Mr. Anduv!.', guideReset: 'Tips will show again',
       guideAgain: 'Show tips again', tam: '★ Full Version', restore: 'Restore purchase', later: 'Later',
-      tamTtl: 'Full Version', tamTxt: 'The first 23 stages and Free Battle are always open. The rest of the 1923 stages, every mission and every world come with the Full Version. Pay once, keep it all.',
+      tamTtl: 'Full Version', tamTxt: 'The first 38 stages and Free Battle are always open. The rest of the 1923 stages, every mission and every world come with the Full Version. Pay once, keep it all.',
       tamBuy: 'Get Full Version', tamOk: 'Full Version unlocked, thank you!', tamNone: 'No purchase found', tamFail: 'Purchase not completed',
       rateTtl: 'Enjoying it?', rateTxt: 'If you like Demir Kağnı, would you rate it? It helps us a lot.', rateYes: '★ Rate', rateIdea: 'I have an idea', rateLater: 'Later',
       helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p><h3>Free Battle and Campaign</h3><p>Free Battle builds a new road every time and keeps your best score. In Campaign, 1923 stages unlock in order: every mission has 4 stages and a giant foe at the end. From Cappadocia to Lake Van, from Ilgaz to Sarıkamış.</p>
@@ -136,11 +136,11 @@
   /* ---------- Tam Sürüm (G70) ---------- */
   const NP = () => CAP && CAP.Plugins && CAP.Plugins.NativePurchases;
   const satisVar = () => (native && (plat === 'ios' || plat === 'android')) || !!window.__TAM_TEST;
-  // web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js)
+  // web (başka bilgisayar, Emre 19 Aralık 2026): 38 kuralı geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js)
   const webKilit = () => !!(window.WebKilit && WebKilit.var());
   const tamMi = () => !(satisVar() || webKilit()) || !!save.tam;
-  // 23 kuralı (G142): sınır ilk hesaplandığında kaydedilir; h = ulaşılan en yüksek bölüm (1'den sayılır)
-  const tamSinir = () => { if (!save.sinir23) { const h = (typeof PROG !== 'undefined' ? PROG.acik : 0) + 1; save.sinir23 = 23 * Math.max(1, Math.ceil(h / 23)); persist(); } return save.sinir23; };
+  // 38 kuralı (G142): sınır ilk hesaplandığında kaydedilir; h = ulaşılan en yüksek bölüm (1'den sayılır)
+  const tamSinir = () => { if (!save.sinir38) { const h = (typeof PROG !== 'undefined' ? PROG.acik : 0) + 1; save.sinir38 = 38 * Math.max(1, Math.ceil(h / 38)); persist(); } return save.sinir38; };
   let tamSonra = null, tamFiyat = '';
   function tamAc() { save.tam = true; persist(); refresh(); }
   async function tamFiyatOku() { if (!NP()) return ''; try { const r = await NP().getProducts({ productIdentifiers: [TAM_URUN], productType: 'inapp' }); return (r && r.products && r.products[0] && r.products[0].priceString) || ''; } catch (e) { return ''; } }
