@@ -10,7 +10,7 @@
   const CAP = window.Capacitor;
   const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   const plat = native ? CAP.getPlatform() : (/Electron/i.test(navigator.userAgent) ? 'steam' : /OculusBrowser|Quest/i.test(navigator.userAgent) ? 'quest' : 'web');
-  const APP_VER = '1.0.1';
+  const APP_VER = '1.0.2';
   const DESTEK = '__DESTEK_EPOSTA__';
   const SHARE_URL = 'https://emreanduv.github.io/demir-kagni/';
   const TAM_URUN = 'com.anduv.demirkagni.tamsurum';
@@ -38,9 +38,9 @@
 <h3>Dokunmatik</h3><p>Sol alttaki yön tuşlarıyla yürü ve nişan al (yukarı: yukarıya ateş, aşağı: çömel). Sağdaki tuşlar: <b>Ateş</b>, <b>Zıpla</b>, <b>Bomba</b>.</p>
 <h3>Klavye</h3><p><b>WASD</b> ya da <b>oklar</b>: yürü / nişan · <b>J</b> ya da <b>Z</b>: ateş · <b>K</b>, <b>X</b> ya da <b>Boşluk</b>: zıpla · <b>L</b> ya da <b>C</b>: bomba · <b>Enter</b>: onay · <b>Esc</b> ya da <b>P</b>: mola</p>
 <h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay</p>
-<h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p><h3>Kendi müziğin</h3><p>Spotify ya da YouTube’da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, top ve tüfek sesleri müziğinle birlikte çalar. Ayarlar › Kendi müziğim › Her zaman ile ezgi hep kapalı kalır.</p>`,
+<h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p><h3>Kendi müziğin</h3><p>Spotify ya da YouTube dinlerken oynamak için Ayarlar › Müzik: kapalı de; ezgi susar, top ve tüfek sesleri müziğinle birlikte çalar.</p>`,
       tips: {
-        muzik: 'Kendi müziğin: Spotify ya da YouTube’da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, top ve tüfek sesleri müziğinle birlikte çalar. Ayarlar › Kendi müziğim › Her zaman ile ezgi hep kapalı kalır.',
+        muzik: 'Kendi müziğin: Spotify ya da YouTube dinlerken oynamak için Ayarlar › Müzik: kapalı de; ezgi susar, top ve tüfek sesleri müziğinle birlikte çalar.',
         kontrol: 'Sağa doğru yürü! Ateş ile vur, Zıpla ile engelleri aş.',
         esir: 'Bağlı bir esir! Yanına gidip ipini kes; sana bir armağan bırakır.',
         arac: 'Kağnı! Yanına git ve <b>aşağı</b> bas, içine bin. Topu ağır vurur.',
@@ -60,9 +60,9 @@
 <h3>Touch</h3><p>Walk and aim with the pad at bottom left (up: shoot up, down: crouch). Right buttons: <b>Fire</b>, <b>Jump</b>, <b>Bomb</b>.</p>
 <h3>Keyboard</h3><p><b>WASD</b> or <b>arrows</b>: walk / aim · <b>J</b> or <b>Z</b>: fire · <b>K</b>, <b>X</b> or <b>Space</b>: jump · <b>L</b> or <b>C</b>: bomb · <b>Enter</b>: confirm · <b>Esc</b> or <b>P</b>: pause</p>
 <h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm</p>
-<h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p><h3>Your own music</h3><p>Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet while cannon and rifle sounds mix with yours. Settings › My own music › Always keeps the tune off for good.</p>`,
+<h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p><h3>Your own music</h3><p>To play while listening to Spotify or YouTube, set Settings › Music: off; the tune goes quiet while cannon and rifle sounds mix with your music.</p>`,
       tips: {
-        muzik: 'Your own music: Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet while cannon and rifle sounds mix with yours. Settings › My own music › Always keeps the tune off for good.',
+        muzik: 'Your own music: To play while listening to Spotify or YouTube, set Settings › Music: off; the tune goes quiet while cannon and rifle sounds mix with your music.',
         kontrol: 'Walk to the right! Fire to shoot, Jump to clear obstacles.',
         esir: 'A captive! Walk up and cut the rope; they will leave you a gift.',
         arac: 'A war cart! Walk up and press <b>down</b> to climb in. Its cannon hits hard.',
@@ -223,7 +223,7 @@
     $('dkHome').textContent = t('home'); $('dkHome').hidden = !playing;
     $('setLang').textContent = t('lang');
     $('setMusic').textContent = t('music') + ': ' + (MUS.on ? t('on') : t('off'));
-    { const k = window.SesKurtarici; $('setDisMz').hidden = !(k && k.disMuzikAyar); if (k && k.disMuzikAyar) $('setDisMz').textContent = t('disMz') + ': ' + (k.disMuzikAyar() === 'acik' ? t('mzHep') : t('mzOto')); }
+    $('setDisMz').hidden = true;   // G150: Spotify dinleyen Müzik: kapalı der
     $('setHelp').textContent = t('help');
     $('setRate').textContent = t('rate'); $('setRate').hidden = !canRate();
     $('setTam').textContent = t('tam'); $('setTam').hidden = !satisVar() || save.tam;
