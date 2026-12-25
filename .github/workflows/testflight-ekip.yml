@@ -47,7 +47,7 @@ jobs:
           for u in us:
               a = u['attributes']
               r = requests.post(B + '/v1/betaTesters', headers=H(), json={'data': {'type': 'betaTesters', 'attributes': {'email': a['username'], 'firstName': a.get('firstName') or '', 'lastName': a.get('lastName') or ''}, 'relationships': {'betaGroups': {'data': [{'type': 'betaGroups', 'id': g['id']}]}}}})
-              print('testçi', a.get('firstName'), r.status_code, '' if r.ok else r.text[:160])
+              print('testçi', r.status_code, '' if r.ok else (r.json().get('errors') or [{}])[0].get('code'))
           PY
       - name: Sonucu yaz
         if: always()
