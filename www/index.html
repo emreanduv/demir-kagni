@@ -63,7 +63,7 @@ function wrap(s,n){const ws=s.split(' ');const out=[];let cur='';for(const w of 
 const L={
 tr:{sub:'1923 Bölüm · Seferler ve Serbest Savaş',start:'BAŞLA',made:'Bir Mr. Anduv! yapımıdır.',choose:'KAHRAMANINI SEÇ',fire:'ATEŞ',jump:'ZIPLA',bomb:'BOMBA',score:'PUAN',esir:'ESİR',over:'OYUN BİTTİ',retry:'TEKRAR',menu:'MENÜ',again:'TEKRAR OYNA',cont:'DEVAM',win:'BÖLÜM {n} TAMAM!',nextm:'BÖLÜM {n} →',mnames:['KÖY YOLU','KARLI GEÇİT','GECE BASKINI','TİPİ'],bosses:['DEMİR TEPEGÖZ','DEMİR EVREN','KARA TEPEGÖZ','AK EVREN'],warns:['DİKKAT! DEMİR TEPEGÖZ','DİKKAT! DEMİR EVREN','DİKKAT! KARA TEPEGÖZ','DİKKAT! AK EVREN'],free:'SERBEST SAVAŞ',camp:'SEFERLER',sefer:'SEFER',cont2:'DEVAM',finalBoss:'ULU DEMİR TEPEGÖZ',finalWarn:'DİKKAT! ULU DEMİR TEPEGÖZ',esirT:'Toplam kurtarılan',sen:{yuruyus:'Yürüyüş',arac:'Kağnı Taburu',arack:'Kırat Akını',tren:'Tren Baskını',yeralti:'Derinkuyu Yeraltı Şehri',esir:'Esir Kurtarma',gece:'Gece Baskını',tipi:'Tipi',boss:'Dev Düşman'},page:'Sefer',freeSub:'Her seferinde başka bir yol',best:'En iyi',rec:'YENİ REKOR!',freeEnd:'SEFER TAMAM!',newRoad:'YENİ YOL',lock:'★ Tam Sürüm',locked:'Önceki bölümü bitir',chapter:'SEFER',pick:'BÖLÜMÜNÜ SEÇ',kirat:'KIRAT',music:'Müzik',saved:'Kurtarılan esir',goal:'Büyük hedef: 1923 esir',next:'1923 bölüm tamam! Demir Kağnı yolunu bitirdi.',mission:'BÖLÜM',getin:'BİN!',cart:'KAĞNI TOPU',skip:'C: atla',
 thanks:['Sağ ol yiğidim!','Allah razı olsun!','Yolun açık olsun!','Al bunu, işine yarar!'],hoca:'Eşeğimi gören oldu mu?',
-keys:'Oklar: hareket · Z: ateş · X: zıpla · C: bomba · ↑: yukarı nişan · ↓: çömel',vhint:'İnmek: ▼︎ + ZIPLA · Top/bomba: BOMBA',tap:'Kahramanına dokun',
+keys:'Oklar: hareket · Z: ateş · X: zıpla · C: bomba · ↑: yukarı nişan · ↓: çömel',vhint:'Nişan: ▲︎ ▼︎ + yön · İnmek: ▼︎ + ZIPLA · Top/bomba: BOMBA',tap:'Kahramanına dokun',
 w:{pistol:'TABANCA',A:'AĞIR MAKİNELİ!',P:'POMPALI!',L:'ALEV!'},items:{S:'SİMİT',C:'ÇAY',B:'BOMBA +10'},
 intro2:[['Hacivat','Karagözüm, köyleri kurtardık ama Tepegöz pes etmemiş; karlı geçide bir Demir Evren salmış!'],['Karagöz','Evren mi? Ben o demir yılanı düğüm yapar, kağnının arkasına bağlarım!'],['Hacivat','Kağnı karda batar, Karagözüm. Köroğlu, Kırat\'ı bize emanet etmiş; geçidin başında bekliyor!']],
 intro3:[['Hacivat','Karagözüm, Tepegöz gece karanlığında köyleri yine basmış; bu sefer zırhını karaya boyamış!'],['Karagöz','Karanlıkta ben de görmem ama kağnının topu görür, Hacivat!'],['Hacivat','Fenerini yak, yiğidim. Pencerelerde ışık yanan her ev bize dua ediyor.']],
@@ -71,7 +71,7 @@ intro4:[['Hacivat','Karagözüm, Evren tipiye karıştı; ak pulları kara bulan
 intro:[['Hacivat','Karagözüm, duydun mu? Demir Tepegöz yine köy yollarını basmış, garibanları zincire vurmuş!'],['Karagöz','O tek gözlüye bir göz daha açmazsam bana da Karagöz demesinler, Hacivat!'],['Hacivat','Yalnız değiliz; Demir Kağnı da yola çıktı. Haydi yiğitler, perde açılsın!']]},
 en:{sub:'1923 Stages · Campaign and Free Battle',start:'START',made:'Bir Mr. Anduv! yapımıdır.',choose:'CHOOSE YOUR HERO',fire:'FIRE',jump:'JUMP',bomb:'BOMB',score:'SCORE',esir:'RESCUED',over:'GAME OVER',retry:'RETRY',menu:'MENU',again:'PLAY AGAIN',cont:'CONTINUE',win:'STAGE {n} COMPLETE!',nextm:'STAGE {n} →',mnames:['VILLAGE ROAD','SNOWY PASS','NIGHT RAID','BLIZZARD'],bosses:['IRON CYCLOPS','IRON EVREN','DARK CYCLOPS','WHITE EVREN'],warns:['WARNING! IRON CYCLOPS','WARNING! IRON EVREN','WARNING! DARK CYCLOPS','WARNING! WHITE EVREN'],free:'FREE BATTLE',camp:'CAMPAIGN',sefer:'MISSION',cont2:'CONTINUE',finalBoss:'GREAT IRON CYCLOPS',finalWarn:'WARNING! GREAT IRON CYCLOPS',esirT:'Total rescued',sen:{yuruyus:'The March',arac:'Cart Column',arack:'Kırat Charge',tren:'Train Raid',yeralti:'Derinkuyu Underground City',esir:'Captive Rescue',gece:'Night Raid',tipi:'Blizzard',boss:'Giant Foe'},page:'Mission',freeSub:'A different road every time',best:'Best',rec:'NEW RECORD!',freeEnd:'RAID COMPLETE!',newRoad:'NEW ROAD',lock:'★ Full Version',locked:'Finish the previous stage',chapter:'MISSION',pick:'CHOOSE YOUR STAGE',kirat:'KIRAT',music:'Music',saved:'Prisoners rescued',goal:'Grand goal: 1923 prisoners',next:'All 1923 stages done! The Iron Cart has finished its road.',mission:'STAGE',getin:'GET IN!',cart:'CART CANNON',skip:'C: skip',
 thanks:['Thank you, brave one!','Bless you!','Safe travels!','Take this, it will help!'],hoca:'Has anyone seen my donkey?',
-keys:'Arrows: move · Z: fire · X: jump · C: bomb · ↑: aim up · ↓: crouch',vhint:'Dismount: ▼︎ + JUMP · Cannon/bomb: BOMB',tap:'Tap your hero',
+keys:'Arrows: move · Z: fire · X: jump · C: bomb · ↑: aim up · ↓: crouch',vhint:'Aim: ▲︎ ▼︎ + direction · Dismount: ▼︎ + JUMP · Cannon/bomb: BOMB',tap:'Tap your hero',
 w:{pistol:'PISTOL',A:'HEAVY MACHINE GUN!',P:'SHOTGUN!',L:'FLAME!'},items:{S:'SIMIT',C:'TEA',B:'BOMBS +10'},
 intro2:[['Hacivat','Karagöz, we freed the villages, but the Cyclops hasn\'t given up; he has unleashed an Iron Evren on the snowy pass!'],['Karagöz','An Evren? I\'ll tie that iron serpent in a knot and hitch it to the cart!'],['Hacivat','The cart would sink in the snow, my friend. Köroğlu has lent us Kırat; he waits at the head of the pass!']],
 intro3:[['Hacivat','Karagöz, the Cyclops raided the villages again under cover of night; he painted his armor black this time!'],['Karagöz','I can\'t see in the dark either, but the cart cannon can, Hacivat!'],['Hacivat','Light your lantern, brave one. Every house with a lit window is praying for us.']],
@@ -238,7 +238,11 @@ function toLogical(e){const r=cv.getBoundingClientRect();return{x:((e.clientX-r.
 cv.addEventListener('pointerdown',e=>{ensureAudio();tap=toLogical(e);});
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=toLogical(e);btns.forEach((b,i)=>{if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)msel=i;});});
 let padOn=false;const prevTK={};
-function padTouch(e){ensureAudio();if(!padOn)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,a,input,label,select,#dkCoach,[id^="dkOv"],#rateBox,#mute'))return;e.preventDefault();for(const k of KEYS)TK[k]=0;for(const t of e.touches){const el=document.elementFromPoint(t.clientX,t.clientY);const b=el&&el.closest?el.closest('[data-k]'):null;if(b){if(!TK[b.dataset.k]&&!prevTK[b.dataset.k])KP[b.dataset.k]=1;TK[b.dataset.k]=1;}}for(const k of KEYS)prevTK[k]=TK[k];document.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',!!TK[b.dataset.k]));}
+// Düğmenin üstü tek yön; ok tuşlarının arası açıdan okunur: tek parmakla çapraz basılır, kaydırırken yön boşa düşmez.
+function padTus(x,y){const el=document.elementFromPoint(x,y),b=el&&el.closest?el.closest('[data-k]'):null;if(b)return[b.dataset.k];
+ const m=k=>{const r=document.querySelector('#pad [data-k='+k+']').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width];},L=m('left'),R=m('right'),dx=x-(L[0]+R[0])/2,dy=y-(L[1]+R[1])/2,o=Math.hypot(dx,dy),q=[];
+ if(o<12||o>(R[0]-L[0])/2+R[2])return q;if(dy<-Math.abs(dx)*0.5)q.push('up');if(dy>Math.abs(dx)*0.5)q.push('down');if(dx<-Math.abs(dy)*0.5)q.push('left');if(dx>Math.abs(dy)*0.5)q.push('right');return q;}
+function padTouch(e){ensureAudio();if(!padOn)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,a,input,label,select,#dkCoach,[id^="dkOv"],#rateBox,#mute'))return;e.preventDefault();for(const k of KEYS)TK[k]=0;for(const t of e.touches){for(const k of padTus(t.clientX,t.clientY)){if(!TK[k]&&!prevTK[k])KP[k]=1;TK[k]=1;}}for(const k of KEYS)prevTK[k]=TK[k];document.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',!!TK[b.dataset.k]));}
 ['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>document.addEventListener(ev,padTouch,{passive:false}));
 
 // ====== durum ======
@@ -292,14 +296,17 @@ function pShoot(){const p=P,up=K.up&&!p.crouch,dn=K.down&&!p.onG;
 function useAmmo(){P.ammo--;if(P.ammo<=0){P.wpn='pistol';banner={s:S('w').pistol,t:60};}}
 
 // ====== kağnı ======
+// Binekte nişan (yerel açı, öne doğru 0): yön + ↑ çapraz yukarı, ↑ dik yukarı, ↓ öne-aşağı, havada dururken ↓ dik aşağı.
+function binekNisan(v,mv){if(K.up)return mv?-Math.PI/4:-Math.PI/2;if(K.down)return v.onG||mv?0.5:Math.PI/2;return v.kind==='kirat'?0.08:0.05;}   // düz atış hafif eğik: namlu yüksekte, mermi piyadenin başının üstünden geçmesin
+function binekNamlu(v,a){const kr=v.kind==='kirat',c=Math.cos(a),q=Math.sin(a),o=v.x+v.w/2;return kr?[o+v.face*(2+10*c),v.y-7+q*20]:[o+v.face*(1+23*c),v.y+2*c+q*18];}
 function updVehicle(){const v=V,p=P,kr=v.kind==='kirat';
  const mv=(K.right?1:0)-(K.left?1:0);v.vx=mv*(kr?2.3:1.5);if(mv)v.face=mv;
- if(K.down&&pressed('jump')){P.inV=false;V.occ=false;P.y=V.y-26;P.vy=-5;P.onG=false;P.inv=30;V.cool=60;return;}
+ if(K.down&&!K.fire&&pressed('jump')){P.inV=false;V.occ=false;P.y=V.y-26;P.vy=-5;P.onG=false;P.inv=30;V.cool=60;return;}
  if(pressed('jump')&&v.onG){v.vy=kr?-6.5:-5.4;snd('jump');}
  v.x+=v.vx;v.x=clamp(v.x,cam.x,Math.min(cam.x+W,WORLD)-v.w);phys(v);v.wheel+=v.vx*0.12;v.anim+=v.onG?Math.abs(v.vx)*0.22:0.05;
  if(v.cd>0)v.cd--;if(v.ccd>0)v.ccd--;if(v.hit>0)v.hit--;if(v.hint>0)v.hint--;
- if(K.fire&&v.cd<=0){const up=K.up;let mx,my;if(kr){mx=up?v.x+v.w/2+v.face*2:v.x+v.w/2+v.face*12;my=up?v.y-30:v.y-7;}else{mx=up?v.x+v.w/2:v.x+v.w/2+v.face*24;my=up?v.y-8:v.y+2;}
-  bul(mx,my,up?rnd(-.5,.5):v.face*6.5,up?-6.5:rnd(-.35,.35),'p',1,'m');v.cd=5;p.shootT=4;snd('mg');}
+ const ns=binekNisan(v,mv);v.nis=(v.nis||0)+(ns-(v.nis||0))*0.4;
+ if(K.fire&&v.cd<=0){const [mx,my]=binekNamlu(v,ns),r=ns+rnd(-.054,.054);bul(mx,my,v.face*6.5*Math.cos(r),6.5*Math.sin(r),'p',1,'m');v.cd=5;p.shootT=4;snd('mg');}
  if(pressed('bomb')){if(kr){if(p.bombs>0){p.bombs--;nades.push({x:v.x+v.w/2+v.face*6,y:v.y-8,vx:v.face*3+v.vx*0.5,vy:-4,f:'p',k:'pg',t:0});snd('throw');}}
   else if(v.ccd<=0&&v.shells>0){nades.push({x:v.x+v.w/2+v.face*24,y:v.y+2,vx:v.face*5.5,vy:-0.8,f:'p',k:'c',t:0});v.shells--;v.ccd=22;snd('cannon');shake(5,2);}}
  if(!kr&&fr%7===0)parts.push({x:v.face>0?v.x+8:v.x+v.w-8,y:v.y-7,vx:-v.face*0.3,vy:-0.6,life:40,max:40,k:'smoke',s:3});
@@ -380,7 +387,15 @@ function boom(x,y,r,dmg,f){
  shake(Math.round(r/2),r/10);snd('boom');
  if(f==='p'){for(const e of enemies){if(!e.act||e.dead)continue;if(cr(x,y,r,e))dmgEnemy(e,dmg);}if(B&&cr(x,y,r,bossBox()))dmgBoss(dmg);}
  else if(f==='e'){if(!P.dead&&cr(x,y,r*0.8,tBox()))hitPlayer();}}
-function updBullets(){const tb=tBox();
+// Oyuncunun kurşunu düşman kurşununu havada vurur. Bir karede ~9 birim yaklaştıkları için yol boyunca en yakın an aranır.
+const KURSUN_PAY=5.5;
+function kursunCarpis(){for(const e of bullets){if(e.f!=='e'||e.life<=0)continue;
+ for(const b of bullets){if(b.f!=='p'||b.life<=0)continue;
+  const dx=(b.x+b.w/2)-(e.x+e.w/2),dy=(b.y+b.h/2)-(e.y+e.h/2),vx=b.vx-e.vx,vy=b.vy-e.vy,vv=vx*vx+vy*vy,t=vv?clamp(-(dx*vx+dy*vy)/vv,0,1):0;
+  if(Math.abs(dx+vx*t)<(b.w+e.w)/2+KURSUN_PAY&&Math.abs(dy+vy*t)<(b.h+e.h)/2+KURSUN_PAY){const x=e.x+e.w/2+e.vx*t,y=e.y+e.h/2+e.vy*t;
+   e.life=0;if(b.k!=='f')b.life=0;spark(x,y);parts.push({x,y,vx:0,vy:0,life:6,max:6,k:'flash',s:7});snd('clink');break;}}}
+ bullets=bullets.filter(b=>b.life>0);}
+function updBullets(){const tb=tBox();kursunCarpis();
  for(const b of bullets){b.x+=b.vx;b.y+=b.vy;b.life--;
   if(b.k==='f'){b.vy-=0.025;b.vx*=0.985;if(b.w<11){b.w+=0.25;b.h+=0.25;b.x-=0.125;b.y-=0.125;}}
   if(b.y>GY){if(b.k!=='f')spark(b.x,GY);b.life=0;}
@@ -670,7 +685,7 @@ function gun(w,x,y,sh){let L;
 function frontArm(c,o,sh){
  if(o.knife>0){const k=1-o.knife/12;g.save();g.translate(1.4,sh+1.5);g.rotate(-1.3+k*2.4);cap(0,0,4.6,0,1.45);fs(c.top);circ(5.3,0,1.25);fs(c.skin);g.beginPath();g.moveTo(5.6,-0.65);g.quadraticCurveTo(9.2,-1.9,12.8,0.6);g.quadraticCurveTo(9.6,0.2,5.6,0.65);g.closePath();fs(lg(5,0,12,0,['#cfd8e0','#ffffff']),'#3a3a3a',0.3);rrect(4.4,-0.95,1.6,1.9,0.4);fs('#d4a017',null);g.restore();
   if(o.knife>3){g.save();g.globalCompositeOperation='lighter';g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=1.3;g.beginPath();g.arc(1.4,sh+1.5,11.5,-1.25,-1.25+k*2.3);g.stroke();g.restore();}return;}
- g.save();g.translate(1.4,sh+1.5);g.rotate(o.up?-Math.PI/2:o.down?Math.PI/2:0);if(o.shoot>3)g.translate(-0.7,0);
+ g.save();g.translate(1.4,sh+1.5);g.rotate(o.nis!=null?o.nis:o.up?-Math.PI/2:o.down?Math.PI/2:0);if(o.shoot>3)g.translate(-0.7,0);
  cap(0,0,4.4,0.3,1.5);fs(lg(0,-1.5,0,1.5,[shade(c.top,0.12),shade(c.top,-0.18)]));circ(5.2,0.3,1.3);fs(c.skin);gun(o.wpn,4.6,-0.4,o.shoot);g.restore();}
 function drawHero(x,y,face,o){const c=CH[o.ci],t=o.anim||0,cr=o.crouch,air=!o.onG,mv=Math.abs(o.vx||0)>0.1;
  g.save();g.translate(x+7,y+24);g.scale(face,1);if(o.flash)g.globalAlpha=fr%4<2?1:0.35;
@@ -686,7 +701,8 @@ function drawPlayer(){if(P.inV)return;const o={ci:heroI,anim:P.anim,vx:P.vx,crou
  shadow(P.x-camR+7,P.onG?P.y+P.h:GY,6.5);if(P.inv>0&&fr%4<2)g.globalAlpha=0.4;drawHero(P.x-camR,P.y+(P.crouch?-8:0),P.face,o);g.globalAlpha=1;}
 
 // ====== Demir Kağnı ======
-function drawKagni(x,y,face,wheel,flash,occ){g.save();g.translate(x+(face<0?44:0),y);g.scale(face,1);
+function namluK(a){g.save();g.translate(23,-1.1);g.rotate(a||0);rrect(2,-1.5,16,3,1.2);fs(lg(0,-1.5,0,1.5,['#727880','#25282c']));rrect(16,-2.2,3,4.4,0.6);fs('#2a2d33');g.restore();}
+function drawKagni(x,y,face,wheel,flash,occ,nis=0){g.save();g.translate(x+(face<0?44:0),y);g.scale(face,1);
  ln(5,2,5,-15,'#5c3a1a',0.75);const wv=Math.sin(fr*0.2)*1.2;g.beginPath();g.moveTo(5.3,-15);g.quadraticCurveTo(-2,-14+wv,-6.5,-12.3+wv*1.4);g.lineTo(5.3,-10.2);g.closePath();fs(lg(5,0,-6,0,['#d04a3a','#8a1a10']),OL,0.3);for(let k=0;k<3;k++){const yy=-12.8+wv*0.4*k;poly([2-k*2.6,yy,2.8-k*2.6,yy+0.8,2-k*2.6,yy+1.6,1.2-k*2.6,yy+0.8]);g.fillStyle='#f3d58a';g.fill();}
  rrect(8,-7,4,10,0.6);fs(lg(8,0,12,0,['#555','#1a1a1a']));rrect(7.2,-8.5,5.6,2.1,0.6);fs('#c9932e',OL,0.3);
  if(occ){g.save();g.translate(16.6,-3.2);g.scale(0.82,0.82);head(CH[heroI],0);g.restore();}
@@ -698,17 +714,18 @@ function drawKagni(x,y,face,wheel,flash,occ){g.save();g.translate(x+(face<0?44:0
  for(let k=12.5;k<31;k+=3.1){circ(k,2.8,0.33);g.fillStyle='#e6ecf0';g.fill();}
  rrect(26,3.6,6,1.4,0.5);fs('#1a1a1a',null);glow(29,4.3,3.2,'255,180,80',0.55);
  g.beginPath();g.arc(23,1.6,4.7,Math.PI,0);g.closePath();fs(lg(0,-3,0,1.6,['#9aa6ae','#3d474d']));
- rrect(25,-2.6,16,3,1.2);fs(lg(0,-2.6,0,0.4,['#727880','#25282c']));rrect(39,-3.3,3,4.4,0.6);fs('#2a2d33');
+ if(!(nis>0.05))namluK(nis);
  g.save();g.translate(40,10);rrect(-2,-3,5.6,7.2,2);fs(lg(-2,-3,3,4,['#8a969e','#3d474d']));
  g.beginPath();g.moveTo(0.5,-2.6);g.bezierCurveTo(1,-7.2,5,-8.2,6.7,-5.6);g.bezierCurveTo(4.7,-6.5,2.5,-5.1,2.1,-2.2);g.closePath();fs(lg(0,-8,0,-2,['#fffaea','#d8c8a0']),OL,0.35);
  circ(2.3,-0.4,0.72);g.fillStyle='#ff5030';g.fill();glow(2.3,-0.4,3.2,'255,80,40',0.75);rrect(2.5,2,1.6,1.3,0.4);fs('#c9932e',null);g.restore();
  for(const wx of [11,32]){g.save();g.translate(wx,22);circ(0,0,8.3);fs('#3a2414');g.rotate(wheel);circ(0,0,7.3);fs(rg(-2.2,-2.2,0.5,8.2,['#c08848','#8b5a2b','#5c3a1a']),null);
   ln(-2.4,-6.8,-2.4,6.8,'rgba(40,20,8,0.7)',0.42);ln(2.4,-6.8,2.4,6.8,'rgba(40,20,8,0.7)',0.42);g.strokeStyle='rgba(60,30,10,0.3)';g.lineWidth=0.25;for(const rr of [2.5,4.5,6]){circ(0,0,rr);g.stroke();}
   circ(0,0,7.7);g.strokeStyle='#2a2d33';g.lineWidth=1.05;g.stroke();for(let k=0;k<8;k++){const a=k*Math.PI/4;circ(Math.cos(a)*7.7,Math.sin(a)*7.7,0.36);g.fillStyle='#aab0b8';g.fill();}rrect(-1.6,-1.6,3.2,3.2,0.5);fs('#2a2d33');g.restore();}
+ if(nis>0.05)namluK(nis);   // aşağı nişanda namlu gövdenin önünden geçer
  g.restore();if(flash)glow(x+22,y+12,26,'255,255,255',0.6);}
-function drawV(){if(!V||V.dead)return;if(V.kind==='kirat'){drawKiratV();return;}shadow(V.x-camR+22,V.y+30,23);drawKagni(V.x-camR,V.y,V.face,V.wheel,V.hit>0&&fr%4<2,V.occ);
+function drawV(){if(!V||V.dead)return;if(V.kind==='kirat'){drawKiratV();return;}shadow(V.x-camR+22,V.y+30,23);drawKagni(V.x-camR,V.y,V.face,V.wheel,V.hit>0&&fr%4<2,V.occ,V.occ?V.nis:0);
  if(V.occ){const bx=V.x-camR+6,by=V.y-21;rrect(bx,by,32,3.4,1.7);fs('rgba(0,0,0,0.6)',null);rrect(bx+0.4,by+0.4,Math.max(0.1,31.2*Math.max(0,V.hp)/V.max),2.6,1.3);fs(V.hp>2?lg(0,by,0,by+3,['#a8f070','#4a9a20']):'#e74c3c',null);
-  if(P.shootT>0){if(K.up)glow(V.x-camR+22,V.y-10,8,'255,210,90',1);else glow(V.face>0?V.x-camR+46:V.x-camR-2,V.y,8,'255,210,90',1);}}}
+  if(P.shootT>0){const n=V.nis||0;glow(V.x-camR+22+V.face*(1+21*Math.cos(n)),V.y-1.1+21*Math.sin(n),8,'255,210,90',1);}}}
 
 // ====== düşmanlar ======
 function drawEr(e){const x=e.x-camR+7,y=e.y+24,t=e.anim;if(!e.dead)shadow(x,y,6);
@@ -899,7 +916,7 @@ function drawKirat(x,y,face,t,flash,occ){g.save();g.translate(x+(face<0?34:0),y)
  g.restore();if(flash)glow(x+17,y+12,22,'255,255,255',0.6);}
 function leg4(lx,ph,far,t,run,air){g.save();g.translate(lx,15.5);const a=air?(far?0.7:-0.6):run?Math.sin(t+ph)*0.65:0.04;g.rotate(a);const c=far?['#a8aeb8','#7a808c']:['#f2f4f8','#c4cad4'];cap(0,0,0,6,1.7);fs(lg(-1.7,0,1.7,0,c),OL,0.35);g.translate(0,6);g.rotate(run?Math.max(0,Math.sin(t+ph+1))*0.8:0);cap(0,0,0,4.4,1.2);fs(lg(-1.2,0,1.2,0,c),OL,0.3);rrect(-1.7,4,3.6,1.8,0.5);fs('#3a3028');g.restore();}
 function drawKiratV(){const v=V,x=v.x-camR;shadow(x+17,v.y+26,17);
- if(v.occ){const o={ci:heroI,anim:0,vx:0,crouch:false,up:K.up,down:false,shoot:P.shootT,knife:0,onG:true,wpn:'A'};drawHero(P.x-camR,P.y,P.face,o);}
+ if(v.occ){const o={ci:heroI,anim:0,vx:0,crouch:false,up:false,down:false,nis:v.nis||0,shoot:P.shootT,knife:0,onG:true,wpn:'A'};drawHero(P.x-camR,P.y,P.face,o);}
  drawKirat(x,v.y,v.face,v.anim,v.hit>0&&fr%4<2,v.occ);
  if(v.occ){const bx=x+1,by=v.y-29;rrect(bx,by,32,3.4,1.7);fs('rgba(0,0,0,0.6)',null);rrect(bx+0.4,by+0.4,Math.max(0.1,31.2*Math.max(0,v.hp)/v.max),2.6,1.3);fs(v.hp>2?lg(0,by,0,by+3,['#a8f070','#4a9a20']):'#e74c3c',null);}}
 

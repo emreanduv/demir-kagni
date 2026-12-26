@@ -10,7 +10,7 @@
   const CAP = window.Capacitor;
   const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   const plat = native ? CAP.getPlatform() : (/Electron/i.test(navigator.userAgent) ? 'steam' : /OculusBrowser|Quest/i.test(navigator.userAgent) ? 'quest' : 'web');
-  const APP_VER = '1.0.5';
+  const APP_VER = '1.0.6';
   const DESTEK = '__DESTEK_EPOSTA__';
   const SHARE_URL = 'https://emreanduv.github.io/demir-kagni/';
   const TAM_URUN = 'com.anduv.demirkagni.tamsurum';
@@ -34,7 +34,7 @@
       tamTtl: 'Tam Sürüm', tamTxt: 'İlk 38 bölüm ve Serbest Savaş her zaman açık. 1923 bölümün kalanı, bütün seferler ve dünyalar Tam Sürüm ile açılır. Tek sefer öde, hepsi senin.',
       tamBuy: 'Tam Sürümü al', tamOk: 'Tam Sürüm açıldı, teşekkürler!', tamNone: 'Satın alım bulunamadı', tamFail: 'Satın alım tamamlanmadı',
       rateTtl: 'Beğendin mi?', rateTxt: 'Demir Kağnı hoşuna gittiyse bir puan verir misin? Çok işimize yarar.', rateYes: '★ Puan ver', rateIdea: 'Önerim var', rateLater: 'Sonra',
-      helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p><h3>Serbest Savaş ve Seferler</h3><p>Serbest Savaş her girişte yeni bir yol kurar; en iyi puanın saklanır. Seferler'de 1923 bölüm sırayla açılır: her sefer 4 bölüm, sonunda dev bir düşman. Kapadokya'dan Van Gölü'ne, Ilgaz'dan Sarıkamış'a.</p>
+      helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p><h3>Atış</h3><p>Kurşunun düşman kurşununu havada vurur, sana gelmeden yok eder. Kağnıda ve kıratta yön tuşlarıyla nişan alırsın: ↑ yukarı, ↑ ile sağ ya da sol çapraz yukarı, ↓ öne doğru aşağı, havada dururken ↓ dik aşağı. İnmek için ateşi bırak, ↓ basılıyken zıpla.</p><h3>Serbest Savaş ve Seferler</h3><p>Serbest Savaş her girişte yeni bir yol kurar; en iyi puanın saklanır. Seferler'de 1923 bölüm sırayla açılır: her sefer 4 bölüm, sonunda dev bir düşman. Kapadokya'dan Van Gölü'ne, Ilgaz'dan Sarıkamış'a.</p>
 <h3>Dokunmatik</h3><p>Sol alttaki yön tuşlarıyla yürü ve nişan al (yukarı: yukarıya ateş, aşağı: çömel). Sağdaki tuşlar: <b>Ateş</b>, <b>Zıpla</b>, <b>Bomba</b>.</p>
 <h3>Klavye</h3><p><b>WASD</b> ya da <b>oklar</b>: yürü / nişan · <b>J</b> ya da <b>Z</b>: ateş · <b>K</b>, <b>X</b> ya da <b>Boşluk</b>: zıpla · <b>L</b> ya da <b>C</b>: bomba · <b>Enter</b>: onay · <b>Esc</b> ya da <b>P</b>: mola · <b>F11</b>: tam ekran (Mac: <b>Ctrl+Cmd+F</b>)</p>
 <h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay · menülerde <b>A</b>: seç, <b>B</b>: geri</p>
@@ -56,7 +56,7 @@
       tamTtl: 'Full Version', tamTxt: 'The first 38 stages and Free Battle are always open. The rest of the 1923 stages, every mission and every world come with the Full Version. Pay once, keep it all.',
       tamBuy: 'Get Full Version', tamOk: 'Full Version unlocked, thank you!', tamNone: 'No purchase found', tamFail: 'Purchase not completed',
       rateTtl: 'Enjoying it?', rateTxt: 'If you like Demir Kağnı, would you rate it? It helps us a lot.', rateYes: '★ Rate', rateIdea: 'I have an idea', rateLater: 'Later',
-      helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p><h3>Free Battle and Campaign</h3><p>Free Battle builds a new road every time and keeps your best score. In Campaign, 1923 stages unlock in order: every mission has 4 stages and a giant foe at the end. From Cappadocia to Lake Van, from Ilgaz to Sarıkamış.</p>
+      helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p><h3>Shooting</h3><p>Your bullets knock enemy bullets out of the air before they reach you. On the cart and on horseback you aim with the direction keys: ↑ up, ↑ with left or right diagonally up, ↓ forward and down; in the air without moving, ↓ aims straight down. To dismount, stop firing and jump while holding ↓.</p><h3>Free Battle and Campaign</h3><p>Free Battle builds a new road every time and keeps your best score. In Campaign, 1923 stages unlock in order: every mission has 4 stages and a giant foe at the end. From Cappadocia to Lake Van, from Ilgaz to Sarıkamış.</p>
 <h3>Touch</h3><p>Walk and aim with the pad at bottom left (up: shoot up, down: crouch). Right buttons: <b>Fire</b>, <b>Jump</b>, <b>Bomb</b>.</p>
 <h3>Keyboard</h3><p><b>WASD</b> or <b>arrows</b>: walk / aim · <b>J</b> or <b>Z</b>: fire · <b>K</b>, <b>X</b> or <b>Space</b>: jump · <b>L</b> or <b>C</b>: bomb · <b>Enter</b>: confirm · <b>Esc</b> or <b>P</b>: pause · <b>F11</b>: full screen (Mac: <b>Ctrl+Cmd+F</b>)</p>
 <h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm · in menus <b>A</b>: select, <b>B</b>: back</p>
