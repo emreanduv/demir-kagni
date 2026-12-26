@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;background:#0b0604;overflow:hidden;touch-action:n
 #kol i{position:absolute;left:50%;top:50%;width:0;height:0;margin:-6px 0 0 -6px;border:6px solid transparent;border-top-width:0;border-bottom:8px solid rgba(255,240,210,.6);transform:rotate(calc(var(--n)*45deg)) translateY(-58px);filter:drop-shadow(0 0 1px rgba(30,14,4,.9))}
 #kol i:nth-child(1){--n:0}#kol i:nth-child(2){--n:1}#kol i:nth-child(3){--n:2}#kol i:nth-child(4){--n:3}#kol i:nth-child(5){--n:4}#kol i:nth-child(6){--n:5}#kol i:nth-child(7){--n:6}#kol i:nth-child(8){--n:7}
 #kol i.on{border-bottom-color:#ffd86a}
-#kolB{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,200,.75),rgba(150,85,35,.75));border:2px solid rgba(255,226,160,.85);box-shadow:0 2px 6px rgba(20,8,0,.5)}
+#kolB{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,200,.75),rgba(150,85,35,.75));border:2px solid rgba(255,226,160,.85);box-shadow:0 2px 6px rgba(20,8,0,.5);opacity:.32}#kol.tut #kolB{opacity:.8}
 #pad{position:absolute;inset:0;pointer-events:none;display:none}
 .b{position:absolute;pointer-events:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,200,.22),rgba(60,30,10,.28));border:2px solid rgba(243,213,138,.55);color:rgba(255,240,210,.92);font:800 12px Rubik,sans-serif;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-shadow:0 1px 2px #000;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .b.on{background:radial-gradient(circle at 35% 30%,rgba(255,220,140,.6),rgba(200,90,30,.45));border-color:#ffe2a0}
@@ -149,7 +149,7 @@ function GEN(r,o){const th=o.theme,kar=th==='kar'||th==='van',d=o.d||0,boss=o.bo
  return M;}
 function genFree(){const ths=['koy','kar','kapa','van'],th=ths[(Math.random()*4)|0],kar=th==='kar'||th==='van';MISSIONS[FI]=GEN(Math.random,{theme:th,boss:kar?'evren':'tepegoz',veh:kar?'kirat':'kagni',bhp:1.2,d:0.1});delete HCS[FI];delete PCS[FI];}
 function genBol(n){const m=lvMeta(n),y=yerOf(n),d=Math.min(1,n/400)*0.85+Math.min(0.15,n/TOPLAM*0.15),r=rngS(n*7919+1923);
- const M=GEN(r,{theme:m.theme,sen:m.sen,gece:m.gece,tipi:m.tipi,boss:m.boss,veh:m.veh,vehErken:m.sen==='arac'||n%4===1,n,d,bhp:m.fin?5:1.3+d*2.4,fin:m.fin});
+ const M=GEN(r,{theme:m.theme,sen:m.sen,gece:m.gece,tipi:m.tipi,boss:m.boss,veh:m.veh,vehErken:m.sen==='arac'||n%4===1,n,d,bhp:m.fin?3:1.2+d*1.3,fin:m.fin});
  M.yer=y;if(n%4===0){const k=Math.floor(n/4)%4,dev=(L,sb)=>m.boss==='evren'||y[0]==='kar'||y[0]==='van'?sb[1]:sb[0];M.lines={};for(const L of ['tr','en']){const bn=(y[0]==='kar'||y[0]==='van')?(L==='tr'?'Demir Evren':'the Iron Evren'):(L==='tr'?'Demir Tepegöz':'the Iron Cyclops');M.lines[L]=BRIF[L][k].map(([a,t])=>[a,t.replace('{yer}',L==='tr'?y[1]:y[2]).replace('{dev}',bn)]);}}
  MISSIONS[GI]=M;delete HCS[GI];delete PCS[GI];}
 function loadBol(n){bol=n;if(n<4)loadMission(n);else{genBol(n);loadMission(GI);}}
@@ -243,12 +243,17 @@ let padOn=false;const prevTK={};
 // Yuvarlak kol: sekiz yön. Parmak kola basınca kol onu bırakana dek izler; parmak dairenin dışına kaysa da yön sürer.
 let kolId=null;const KOL_BOS=13;
 const kolOrta=()=>{const r=document.getElementById('kol').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2];};
-function kolYon(dx,dy){const q=[];if(Math.hypot(dx,dy)<KOL_BOS)return q;if(dy<-Math.abs(dx)*0.5)q.push('up');if(dy>Math.abs(dx)*0.5)q.push('down');if(dx<-Math.abs(dy)*0.5)q.push('left');if(dx>Math.abs(dy)*0.5)q.push('right');return q;}
-function kolCiz(dx,dy,q){const o=Math.hypot(dx,dy),m=Math.min(1,42/(o||1));document.getElementById('kolB').style.transform='translate('+dx*m+'px,'+dy*m+'px)';
+function kolYon(dx,dy){const q=[];if(Math.hypot(dx,dy)<KOL_BOS)return q;if(dy<-Math.abs(dx)*0.7)q.push('up');if(dy>Math.abs(dx)*0.7)q.push('down');if(dx<-Math.abs(dy)*0.5)q.push('left');if(dx>Math.abs(dy)*0.5)q.push('right');return q;}
+function kolCiz(dx,dy,q){document.getElementById('kol').classList.toggle('tut',kolId!==null);const o=Math.hypot(dx,dy),m=Math.min(1,42/(o||1));document.getElementById('kolB').style.transform='translate('+dx*m+'px,'+dy*m+'px)';
  const n=q.length?Math.round(Math.atan2((q.includes('right')?1:0)-(q.includes('left')?1:0),(q.includes('up')?1:0)-(q.includes('down')?1:0))/(Math.PI/4)+8)%8:-1;document.querySelectorAll('#kol i').forEach((e,i)=>e.classList.toggle('on',i===n));}
 function kolBirak(){kolId=null;kolCiz(0,0,[]);}
-function padTouch(e){ensureAudio();if(!padOn)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,a,input,label,select,#dkCoach,[id^="dkOv"],#rateBox,#mute'))return;e.preventDefault();
- if(e.type==='touchstart'&&kolId===null)for(const t of e.changedTouches){const c=kolOrta();if(Math.hypot(t.clientX-c[0],t.clientY-c[1])<c[2]+26){kolId=t.identifier;break;}}
+// Bildirim, arama ya da uygulama değişimi dokunuşun bitişini yutabilir: her şey bırakılmış sayılır.
+function kolSifir(){for(const k of KEYS)TK[k]=prevTK[k]=0;kolBirak();document.querySelectorAll('.b').forEach(b=>b.classList.remove('on'));}
+const odakGitti=()=>{sonDokun=[];kolSifir();};addEventListener('blur',odakGitti);document.addEventListener('visibilitychange',()=>{if(document.hidden)odakGitti();});
+let sonDokun=[];// kart ekranında konmuş, kıpırdamayan parmak oyun başlayınca işlesin diye saklanır
+function padTouch(e){ensureAudio();sonDokun=[...e.touches];if(!padOn)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,a,input,label,select,#dkCoach,[id^="dkOv"],#rateBox,#mute'))return;e.preventDefault();
+ if(kolId!==null&&![...e.touches].some(t=>t.identifier===kolId))kolBirak();
+ if(kolId===null)for(const t of e.touches){const c=kolOrta();if(Math.hypot(t.clientX-c[0],t.clientY-c[1])<c[2]+26){kolId=t.identifier;break;}}
  for(const k of KEYS)TK[k]=0;let kolda=false;const bas=k=>{if(!TK[k]&&!prevTK[k])KP[k]=1;TK[k]=1;};
  for(const t of e.touches){if(t.identifier===kolId){kolda=true;const c=kolOrta(),dx=t.clientX-c[0],dy=t.clientY-c[1],q=kolYon(dx,dy);q.forEach(bas);kolCiz(dx,dy,q);continue;}
   const el=document.elementFromPoint(t.clientX,t.clientY),b=el&&el.closest?el.closest('[data-k]'):null;if(b)bas(b.dataset.k);}
@@ -264,7 +269,7 @@ function mkV(v){return v.kind==='kagni'?{kind:'kagni',x:v.x,y:GY-30,w:44,h:30,vx
 function newGame(){const c=CH[heroI];
  P={x:40,y:GY-24,w:14,h:24,vx:0,vy:0,face:1,onG:true,crouch:false,cd:0,wpn:'pistol',ammo:0,bombs:c.bombs,lives:3,inv:90,dead:false,deadT:0,anim:0,inV:false,shootT:0,knifeT:0};
  score=0;saved=0;loadMission(0);}
-function loadMission(i){mi=i;const M=MISSIONS[i],c=CH[heroI];PLATS=M.plats;SPAWN=M.spawn;PRIS=M.pris;HOUSES=M.houses;ARENA=M.arena;WORLD=ARENA+W;
+function loadMission(i){mi=i;devCan=null;const M=MISSIONS[i],c=CH[heroI];PLATS=M.plats;SPAWN=M.spawn;PRIS=M.pris;HOUSES=M.houses;ARENA=M.arena;WORLD=ARENA+W;
  Object.assign(P,{x:40,y:GY-24,h:24,vx:0,vy:0,face:1,onG:true,crouch:false,cd:0,wpn:'pistol',ammo:0,inv:90,dead:false,deadT:0,inV:false,shootT:0,knifeT:0});P.bombs=Math.max(P.bombs,c.bombs);
  cam={x:0};bullets=[];nades=[];parts=[];items=[];floats=[];waves=[];savedM=0;scoreStart=score;
  enemies=SPAWN.map(s=>mkE(s[0],s[1],s[2]));prisoners=PRIS.map(p=>({x:p[0],drop:p[1],hoca:!!p[2],fr:false,t:0,anim:0,say:''}));
@@ -275,7 +280,7 @@ function spark(x,y){for(let i=0;i<4;i++)parts.push({x,y,vx:rnd(-1.5,1.5),vy:rnd(
 function bul(x,y,vx,vy,f,d,k,life=90){bullets.push({x,y,vx,vy,f,d,k,life,w:k==='f'?6:4,h:k==='f'?6:k==='e'||k==='eb'?4:3,hs:k==='f'?new Set():null});}
 
 // ====== oyuncu ======
-function hitPlayer(){if(P.dead||winT)return;
+function hitPlayer(){if(P.dead||winT||(B&&B.st==='dying'))return;
  if(P.inV){if(V.hit>0)return;V.hp--;V.hit=40;snd('hit');shake(5,3);if(V.hp<=0){boom(V.x+V.w/2,V.y+V.h/2,36,0,'x');V.dead=true;V.occ=false;P.inV=false;P.y=V.y-24;P.vy=-6;P.onG=false;P.inv=110;}return;}
  if(P.inv>0)return;P.dead=true;P.deadT=100;P.lives--;P.vy=-4;snd('die');shake(8,3);
  for(let i=0;i<10;i++)parts.push({x:P.x+7,y:P.y+10,vx:rnd(-2,2),vy:rnd(-3,0),life:20,max:20,k:'fire',s:3});}
@@ -358,10 +363,11 @@ function updEnemies(){const tb=tBox(),pcx=tb.x+tb.w/2;
 const SEGN=11,SP=5,SEGD=10.5,HLEN=130;
 function segPts(){const b=B,h=b.hist,out=[];let acc=0,need=SEGD;for(let i=1;i<h.length&&out.length<SEGN;i++){const dx=h[i].x-h[i-1].x,dy=h[i].y-h[i-1].y,d=Math.hypot(dx,dy);while(d>0&&acc+d>=need&&out.length<SEGN){const t=(need-acc)/d;out.push({x:h[i-1].x+dx*t,y:h[i-1].y+dy*t,a:Math.atan2(-dy,-dx)});need+=SEGD;}acc+=d;}const last=h[h.length-1];while(out.length<SEGN)out.push({x:last.x,y:last.y,a:0});return out;}
 const bossBox=()=>B.kind==='evren'?{x:B.hx-11,y:B.hy-9,w:22,h:18}:{x:B.x+6,y:B.y+2,w:B.w-12,h:B.h-2};
-let devKayit=null;
+let devKayit=null,devCan=null;
 function startBoss(){devKayit={mi,bol,score,savedM,saved,scoreStart};bossOn=true;banner={s:bWarn(),t:160,warn:1};snd('alarm');
  if(MISSIONS[mi].boss==='tepegoz')B={kind:'tepegoz',x:ARENA+W+6,y:GY-112,w:76,h:112,hp:180*(MISSIONS[mi].bhp||1),max:180*(MISSIONS[mi].bhp||1),st:'enter',t:0,vx:-0.5,vy:0,onG:true,hit:0,atk:-1,anim:0,spawned:false};
- else{B={kind:'evren',hx:ARENA+300,hy:GY+60,vx:0,vy:0,hp:150*(MISSIONS[mi].bhp||1),max:150*(MISSIONS[mi].bhp||1),st:'enter',t:110,hit:0,hist:[],cycle:0,ex:ARENA+290,spawned:false,ang:0,riseNext:false};for(let i=0;i<HLEN;i++)B.hist.push({x:B.hx,y:GY+60});}}
+ else{B={kind:'evren',hx:ARENA+300,hy:GY+60,vx:0,vy:0,hp:150*(MISSIONS[mi].bhp||1),max:150*(MISSIONS[mi].bhp||1),st:'enter',t:110,hit:0,hist:[],cycle:0,ex:ARENA+290,spawned:false,ang:0,riseNext:false};for(let i=0;i<HLEN;i++)B.hist.push({x:B.hx,y:GY+60});}
+ if(devCan!==null){B.hp=Math.max(1,B.max*devCan);devCan=null;}}
 function dmgBoss(d){const b=B;if(!b||b.st==='enter'||b.st==='dying')return;if(b.kind==='evren'&&b.hy>GY-2)return;b.hp-=d;b.hit=3;if(b.hp<=0){b.st='dying';b.t=0;score+=5000+savedM*1000;banner=null;snd('boom');for(const e of enemies)if(e.act&&!e.dead)dmgEnemy(e,99);}}
 // Gövde kurşunu durdurur ama az da olsa hasar alır (kafanın üçte biri); eskiden hepsi sekiyordu ve can hiç inmiyordu.
 function evrenBlock(bu){const b=B;if(b.st==='dying')return false;const sp=segPts();for(let i=1;i<=SEGN;i++){const s=sp[i-1];if(s.y<GY-3){const r=9.5-i*0.45;if(Math.abs(bu.x+2-s.x)<r&&Math.abs(bu.y+2-s.y)<r){if(b.hy>GY-2)snd('clink');else dmgBoss(bu.d*0.35);return true;}}}return false;}
@@ -371,24 +377,24 @@ function updBoss(){if(!B)return;if(B.kind==='evren')updEvren();else updTepegoz()
 function yanYer(p,u,y=Math.random()<.5?-1:1){const x=p+y*u;return x<ARENA+30||x>ARENA+W-30?p-y*u:x;}
 function updEvren(){const b=B;if(b.hit>0)b.hit--;const tb=tBox(),pcx=tb.x+tb.w/2,ph2=b.hp<b.max/2;
  const push=()=>{/* baş yerinde sallanırken iz silinip gövde havada kalmasın */if((b.st==='spit'||b.st==='yorgun')&&Math.hypot(b.hx-b.hist[1].x,b.hy-b.hist[1].y)<1.2){b.hist[0]={x:b.hx,y:b.hy};return;}b.hist.unshift({x:b.hx,y:b.hy});if(b.hist.length>HLEN)b.hist.pop();};
- const next=()=>{b.cycle++;if(b.cycle%2===1&&items.length<2)items.push({x:clamp(pcx+rnd(-60,60),ARENA+30,ARENA+W-40),y:-14,vy:0,k:['A','B','P','L'][((b.cycle-1)/2)%4]});b.st='under';b.t=ph2?55:75;if(b.cycle%3===0){b.riseNext=true;b.ex=pcx<ARENA+W/2?ARENA+W-46:ARENA+46;}else{b.riseNext=false;b.ex=yanYer(pcx,rnd(60,115));}};
+ const next=()=>{b.cycle++;const er=P.wpn==='pistol'?'A':P.bombs<20?'B':null;if(b.cycle%2===1&&items.length<2&&er)items.push({x:clamp(pcx+rnd(-60,60),ARENA+30,ARENA+W-40),y:-14,vy:0,k:er});b.st='under';b.t=ph2?55:75;if(b.cycle%3===0){b.riseNext=true;b.ex=pcx<ARENA+W/2?ARENA+W-46:ARENA+46;}else{b.riseNext=false;b.ex=yanYer(pcx,rnd(85,130));}};
  if(b.st==='dying'){b.t++;if(b.t===1)boom(b.hx,Math.min(b.hy,GY-10),30,0,'x');if(b.t%7===0&&b.t/7<=SEGN){const s=segPts()[Math.min(SEGN-1,(b.t/7|0)-1)];if(s.y<GY+8)boom(s.x,Math.min(s.y,GY-4),16,0,'x');}
   if(b.t>120){boom(b.hx,Math.min(b.hy,GY-10),50,0,'x');for(let i=0;i<30;i++)parts.push({x:b.hx,y:Math.min(b.hy,GY-10),vx:rnd(-4,4),vy:rnd(-6,-1),life:70,max:70,k:'gear',s:3,g:0.25});B=null;winT=1;snd('win');}return;}
  if(ph2&&!b.spawned){b.spawned=true;for(const x of [ARENA+40,ARENA+320]){const e=mkE('goz',x);e.act=true;enemies.push(e);}}
  if(b.st==='enter'||b.st==='under'){b.t--;b.hx=b.ex;b.hy=GY+40;push();
   if(b.t<50){if(fr%3===0)parts.push({x:b.ex+rnd(-10,10),y:GY-2,vx:rnd(-1,1),vy:rnd(-2.5,-1),life:24,max:24,k:'smoke',s:3});if(fr%3===0)parts.push({x:b.ex+rnd(-12,12),y:GY-1,vx:rnd(-1.5,1.5),vy:rnd(-3,-1),life:30,max:30,k:'snow',s:1.2,g:0.15});if(b.t%10===0)shake(4,1.2);}
   if(b.t<=0){snd('boom');shake(8,3);for(let i=0;i<18;i++)parts.push({x:b.ex,y:GY-2,vx:rnd(-3,3),vy:rnd(-5,-1),life:40,max:40,k:'snow',s:1.5,g:0.18});
-   if(b.riseNext){b.st='rise';b.hx=b.ex;b.hy=GY+8;}else{b.st='arc';b.hy=GY+8;b.vy=ph2?-9.4:-8.8;const air=2*(-b.vy)/0.28,tx=yanYer(pcx,48,pcx<b.ex?-1:1);b.vx=clamp((tx-b.ex)/air,-4.5,4.5);}}return;}
+   if(b.riseNext){b.st='rise';b.hx=b.ex;b.hy=GY+8;}else{b.st='arc';b.hy=GY+8;b.vy=ph2?-9.4:-8.8;const air=2*(-b.vy)/0.28,tx=yanYer(pcx,ph2&&b.cycle%2?80:60,(pcx<b.ex)===(ph2&&b.cycle%2===1)?-1:1);b.vx=clamp((tx-b.ex)/air,-4.5,4.5);}}return;}
  if(b.st==='arc'){b.vy+=0.28;b.hx=clamp(b.hx+b.vx,ARENA+12,ARENA+W-12);b.hy+=b.vy;b.ang=Math.atan2(b.vy,b.vx);push();if(b.hy>GY+6&&b.vy>0){b.st='sink';b.t=0;for(let i=0;i<12;i++)parts.push({x:b.hx,y:GY-2,vx:rnd(-3,3),vy:rnd(-4,-1),life:36,max:36,k:'snow',s:1.4,g:0.18});shake(6,2);}}
  else if(b.st==='sink'){b.hx=clamp(b.hx+b.vx*0.6,ARENA+12,ARENA+W-12);b.hy+=4;push();if(++b.t>34)next();}
  else if(b.st==='rise'){b.hy-=1.9;b.ang=-Math.PI/2;push();if(b.hy<=GY-(b.yk=ph2?72:58)){b.st='spit';b.t=0;}}
  else if(b.st==='spit'){b.t++;b.ang=Math.atan2(tb.y+10-b.hy,pcx-b.hx);b.hy=GY-(b.yk||58)+Math.sin(b.t*0.08)*4;push();const vol=ph2?3:2;
-  if(b.t%40===20&&b.t<40*vol){const yl=ph2?2:1;for(let k=-yl;k<=yl;k++){const a=b.ang+k*0.2;bul(b.hx+Math.cos(b.ang)*12,b.hy+Math.sin(b.ang)*12,Math.cos(a)*2.4,Math.sin(a)*2.4,'e',1,'eb',260);}snd('beam');}
+  if(b.t%40===20&&b.t<40*vol){const yl=1;for(let k=-yl;k<=yl;k++){const a=b.ang+k*0.2;bul(b.hx+Math.cos(b.ang)*12,b.hy+Math.sin(b.ang)*12,Math.cos(a)*2.1,Math.sin(a)*2.1,'e',1,'eb',260);}snd('beam');}
   if(b.t>40*vol+20){b.st='yorgun';b.t=0;}}
  // kurşun yağmurundan sonra yorulur: başını yere indirir, düz atışla vurulur
  else if(b.st==='yorgun'){b.t++;if(b.hy<GY-19){b.hy+=2.3;b.hx=clamp(b.hx+(pcx<b.hx?-1:1)*0.8,ARENA+20,ARENA+W-20);b.ang=pcx<b.hx?Math.PI*0.8:Math.PI*0.2;push();if(b.hy>=GY-19)b.t=0;}else{b.ang=pcx<b.hx?Math.PI:0;if(fr%8===0)parts.push({x:b.hx,y:b.hy-10,vx:rnd(-.3,.3),vy:-0.6,life:36,max:36,k:'smoke',s:3});if(b.t>(ph2?80:110))b.st='dive';}}
  else if(b.st==='dive'){b.hy+=3.2;b.ang=Math.PI/2;push();if(b.hy>GY+30)next();}
- if(!P.dead&&b.hy<GY){if(ov({x:b.hx-10,y:b.hy-8,w:20,h:16},tb))hitPlayer();else{const sp=segPts();for(let i=1;i<=SEGN;i++){const s=sp[i-1];if(s.y<GY-2&&ov({x:s.x-7,y:s.y-7,w:14,h:14},tb)){hitPlayer();break;}}}}}
+ /* yalnız baş çarpar; gövdeye değmek öldürmez. Yorgunken baş da zararsız. */if(!P.dead&&b.hy<GY&&b.st!=='yorgun'&&ov({x:b.hx-9,y:b.hy-7,w:18,h:14},tb))hitPlayer();}
 function updTepegoz(){const b=B;if(b.hit>0)b.hit--;
  if(fr%9===0&&b.st!=='dying')parts.push({x:b.x+58,y:b.y-10,vx:rnd(-.2,.3),vy:-0.7,life:50,max:50,k:'smoke',s:4});
  if(b.st==='dying'){b.t++;if(b.t%7===0)boom(b.x+rnd(4,b.w-4),b.y+rnd(10,b.h-10),rnd(12,22),0,'x');if(b.t>150){boom(b.x+b.w/2,b.y+b.h/2,60,0,'x');for(let i=0;i<30;i++)parts.push({x:b.x+b.w/2,y:b.y+b.h/2,vx:rnd(-4,4),vy:rnd(-6,-1),life:70,max:70,k:'gear',s:3,g:0.25});B=null;winT=1;snd('win');}return;}
@@ -448,8 +454,8 @@ function pick(k){const c=CH[heroI];snd('pickup');
  else if(k==='B'){P.bombs+=10;if(V&&V.kind==='kagni')V.shells+=10;banner={s:S('items').B,t:60};}
  else{const pts=k==='S'?500:300;score+=pts;const tb=tBox();floats.push({x:tb.x+7,y:tb.y-4,s:S('items')[k]+' +'+pts,t:60});}}
 
-// Dev düşmana yenilince bölümün başına değil, dev düşmanın önüne dönülür; yanında silah ve bomba bulur.
-function devdenBasla(k){P.lives=3;loadMission(k.mi);score=k.score;saved=k.saved;savedM=k.savedM;scoreStart=k.scoreStart;enemies=[];prisoners=[];V=null;P.x=ARENA-10;cam.x=ARENA-80;P.bombs=Math.max(P.bombs,10);items.push({x:ARENA+30,y:GY-40,vy:0,k:'A'});state='play';}
+// Dev düşmana yenilince bölümün başına değil, dev düşmanın önüne dönülür; yanında silah, bomba ve bölümün bineğini bulur; verdiği hasarın %60'ı kalır.
+function devdenBasla(k){const can=B?1-(1-B.hp/B.max)*0.6:null;P.lives=3;loadMission(k.mi);devCan=can;score=k.score;saved=k.saved;savedM=k.savedM;scoreStart=k.scoreStart;enemies=[];prisoners=[];const vh=MISSIONS[k.mi].veh;V=vh&&vh.kind?mkV({kind:vh.kind,x:ARENA+24}):null;P.x=ARENA-40;cam.x=ARENA-80;P.bombs=Math.max(P.bombs,10);items.push({x:ARENA-14,y:GY-40,vy:0,k:'A'});state='play';}
 // ====== kamera / akış ======
 function camera(){if(!bossOn){const tx=tBox().x-130;if(tx>cam.x)cam.x=Math.min(tx,ARENA);if(tBox().x>ARENA+80&&cam.x>=ARENA-60){if(MISSIONS[mi].boss)startBoss();else if(!winT){winT=1;snd('win');banner={s:S('win').replace('{n}',bol+1),t:150};}}}else{cam.x+=(ARENA-cam.x)*0.08;if(ARENA-cam.x<0.5)cam.x=ARENA;}}
 function updPlay(){playT++;updPlayer();if(state!=='play')return;
@@ -1091,7 +1097,7 @@ function drawEnd(win){drawPlay();TQ=[];g.fillStyle='rgba(8,3,0,0.62)';g.fillRect
  btns.forEach((b,i)=>drawBtn(b,i===msel));T(S('made'),W/2,H-12,6,'#ffe9c0','center','#1a0a04');}
 function draw(){g.setTransform(BS,0,0,BS,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';if(EXT){g.fillStyle='#140904';g.fillRect(0,0,W,HT);}
  DOFF=(state==='lang'||state==='title'||state==='play'||state==='win'||state==='over'||state==='end')?EXT:Math.round(EXT/2);TOFF=DOFF;g.setTransform(BS,0,0,BS,0,BS*DOFF);
- const on=isTouch&&state==='play'&&!GBOX;if(on!==padOn){padOn=on;document.getElementById('pad').style.display=on?'block':'none';if(!on){for(const k of KEYS)TK[k]=prevTK[k]=0;kolBirak();}}
+ const on=isTouch&&state==='play'&&!GBOX;if(on!==padOn){padOn=on;document.getElementById('pad').style.display=on?'block':'none';if(!on)kolSifir();else if(sonDokun.length)padTouch({type:'bas',touches:sonDokun,target:null,preventDefault(){}});}
  if(state==='lang')drawLang();else if(state==='title')drawTitle();else if(state==='select')drawSelect();else if(state==='mlist')drawMList();else if(state==='intro'){btns=[];drawIntro();}else if(state==='card'){btns=[];drawCard();}else if(state==='play'){btns=[];drawPlay();}else drawEnd(state==='win');
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(buf,0,0,buf.width,buf.height,ox,oy,W*scale,HT*scale);flushT();}
 let last=performance.now(),acc=0;

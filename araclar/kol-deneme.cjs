@@ -26,6 +26,11 @@ const www = path.resolve(ar[0] || path.join(__dirname, '..', 'www'));
     if (fk) { await s.waitForTimeout(120); await s.screenshot({ path: path.join(fk, `kol-${w}.png`) }); }
     await t('touchEnd', [cx + 40, cy - 40, 1]); /* listedeki parmak kalkar */ const son = await oku(); h(son === 'fire', ad + 'kol bırakılınca yalnız ateş kalıyor: ' + son);
     await t('touchEnd'); h(await oku() === '' && await s.evaluate(() => kolId === null), ad + 'hepsi bırakılınca sıfır');
+    await t('touchStart', [cx + 45, cy + 26, 5]); h(await oku() === 'right', ad + '30° aşağı kayan parmak çömeltmiyor: ' + await oku());
+    await s.evaluate(() => dispatchEvent(new Event('blur'))); h(await oku() === '' && await s.evaluate(() => kolId === null), ad + 'odak kaybında kol bırakılıyor'); await t('touchEnd');
+    await s.evaluate(() => { state = 'card'; cardT = -999; }); await s.waitForTimeout(120); await t('touchStart', [cx + 45, cy, 6]);
+    await s.evaluate(() => { state = 'play'; }); await s.waitForTimeout(120); h(await oku() === 'right', ad + 'kart ekranında konan parmak oyunda işliyor: ' + await oku()); await t('touchEnd');
+    h(await oku() === '', ad + 'sonda sıfır');
     await c.close();
   }
   await b.close(); console.log('kol-deneme hata=' + hata); process.exit(hata ? 1 : 0);
