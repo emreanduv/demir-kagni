@@ -29,6 +29,12 @@ let hata = 0; const h = (ok, m) => { console.log((ok ? 'tamam  ' : 'HATA   ') + 
     }
     const er = await s.evaluate(() => { kur('kagni'); V.x = 60; const e = mkE('er', 125); e.act = true; e.cd = 999; enemies = [e]; tus('down', 'fire'); let i = 0; for (; i < 60 && !e.dead; i++) { e.x = 125; update(); } return e.dead ? i : -1; });
     h(er > 0, 'kağnı ↓ ile önündeki piyadeyi vurdu, kare: ' + er);
+    const in1 = await s.evaluate(() => { const f = (...t) => { kur('kagni'); V.x = 150; tus(...t.filter((k) => k !== 'jump')); update(); tus(...t); KP.jump = 1; update(); return P.inV; }; return [f('down', 'fire', 'jump'), f('down', 'jump')]; });
+    h(in1[0] && !in1[1], `ateş ederken ↓ + zıpla indirmiyor, ateşsiz indiriyor: ${in1}`);
+    const pad = await s.evaluate(() => { document.getElementById('pad').style.display = 'block'; const r = (k) => { const q = document.querySelector('#pad [data-k=' + k + ']').getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, L = r('left'), R = r('right'), U = r('up'), D = r('down'), cx = (L[0] + R[0]) / 2, cy = (L[1] + R[1]) / 2, t = (x, y) => padTus(x, y).join('+');
+      let bos = 0; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI / 2; if (!padTus(cx + Math.cos(a) * 48, cy - Math.sin(a) * 48).length) bos++; }
+      const o = { sag: t(...R), yukari: t(...U), sagust: t(cx + 40, cy - 40), solust: t(cx - 40, cy - 40), sagalt: t(cx + 40, cy + 40), solalt: t(cx - 40, cy + 40), orta: t(cx, cy), uzak: t(cx + 160, cy - 160), bos }; document.getElementById('pad').style.display = 'none'; return o; });
+    h(pad.sag === 'right' && pad.yukari === 'up' && pad.sagust === 'up+right' && pad.solust === 'up+left' && pad.sagalt === 'down+right' && pad.solalt === 'down+left' && !pad.orta && !pad.uzak && !pad.bos, 'dokunmatik haç tek parmakla sekiz yön ' + JSON.stringify(pad));
     if (fk) for (const [veh, ad, t] of [['kagni', 'ileri', []], ['kagni', 'capraz', ['up', 'right']], ['kagni', 'asagi', ['down']], ['kirat', 'capraz', ['up', 'left']], ['kirat', 'asagi', ['down']]]) { await s.evaluate(([veh, t]) => { kur(veh); V.x = 150; tus(...t, 'fire'); for (let i = 0; i < 24; i++) update(); draw(); }, [veh, t]); await s.screenshot({ path: path.join(fk, veh + '-' + ad + '.png') }); }
   } else {
     // Aynı basit oyuncu: kağnıda sağa ilerler, hep ateş eder, önünde yakın düşman varsa durur. Tohumlu rastgele.
