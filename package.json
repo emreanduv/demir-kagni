@@ -1,6 +1,6 @@
 {
   "name": "demir-kagni",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "private": true,
   "description": "Demir Kağnı - yandan kaydırmalı aksiyon oyunu (iOS + Android + Steam + Meta Quest)",
   "scripts": {
