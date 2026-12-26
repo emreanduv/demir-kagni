@@ -37,7 +37,7 @@
       helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p><h3>Serbest Savaş ve Seferler</h3><p>Serbest Savaş her girişte yeni bir yol kurar; en iyi puanın saklanır. Seferler'de 1923 bölüm sırayla açılır: her sefer 4 bölüm, sonunda dev bir düşman. Kapadokya'dan Van Gölü'ne, Ilgaz'dan Sarıkamış'a.</p>
 <h3>Dokunmatik</h3><p>Sol alttaki yön tuşlarıyla yürü ve nişan al (yukarı: yukarıya ateş, aşağı: çömel). Sağdaki tuşlar: <b>Ateş</b>, <b>Zıpla</b>, <b>Bomba</b>.</p>
 <h3>Klavye</h3><p><b>WASD</b> ya da <b>oklar</b>: yürü / nişan · <b>J</b> ya da <b>Z</b>: ateş · <b>K</b>, <b>X</b> ya da <b>Boşluk</b>: zıpla · <b>L</b> ya da <b>C</b>: bomba · <b>Enter</b>: onay · <b>Esc</b> ya da <b>P</b>: mola</p>
-<h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay</p>
+<h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay · menülerde <b>A</b>: seç, <b>B</b>: geri</p>
 <h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p><h3>Kendi müziğin</h3><p>Spotify ya da YouTube dinlerken oynamak için Ayarlar › Müzik: kapalı de; ezgi susar, top ve tüfek sesleri müziğinle birlikte çalar.</p>`,
       tips: {
         muzik: 'Kendi müziğin: Spotify ya da YouTube dinlerken oynamak için Ayarlar › Müzik: kapalı de; ezgi susar, top ve tüfek sesleri müziğinle birlikte çalar.',
@@ -59,7 +59,7 @@
       helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p><h3>Free Battle and Campaign</h3><p>Free Battle builds a new road every time and keeps your best score. In Campaign, 1923 stages unlock in order: every mission has 4 stages and a giant foe at the end. From Cappadocia to Lake Van, from Ilgaz to Sarıkamış.</p>
 <h3>Touch</h3><p>Walk and aim with the pad at bottom left (up: shoot up, down: crouch). Right buttons: <b>Fire</b>, <b>Jump</b>, <b>Bomb</b>.</p>
 <h3>Keyboard</h3><p><b>WASD</b> or <b>arrows</b>: walk / aim · <b>J</b> or <b>Z</b>: fire · <b>K</b>, <b>X</b> or <b>Space</b>: jump · <b>L</b> or <b>C</b>: bomb · <b>Enter</b>: confirm · <b>Esc</b> or <b>P</b>: pause</p>
-<h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm</p>
+<h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm · in menus <b>A</b>: select, <b>B</b>: back</p>
 <h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p><h3>Your own music</h3><p>To play while listening to Spotify or YouTube, set Settings › Music: off; the tune goes quiet while cannon and rifle sounds mix with your music.</p>`,
       tips: {
         muzik: 'Your own music: To play while listening to Spotify or YouTube, set Settings › Music: off; the tune goes quiet while cannon and rifle sounds mix with your music.',
@@ -97,7 +97,8 @@
 #dkCoach button{margin-top:8px;font:800 14px Rubik,sans-serif;color:#2a1006;background:linear-gradient(#f6d37a,#c9932e);border:1.5px solid #6b4423;border-radius:10px;padding:7px 18px}
 #dkCoach[hidden],#dkCoach button[hidden]{display:none}
 #dkToast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:30;background:rgba(20,10,4,.9);color:#f3d58a;border:1px solid #c9932e;border-radius:10px;padding:8px 14px;font:700 14px Rubik,sans-serif}
-#dkToast[hidden]{display:none}`;
+#dkToast[hidden]{display:none}
+#dkOvHelp .dk-row{position:sticky;bottom:-16px;margin:12px -18px -16px;padding:10px 18px 14px;background:#22130a}`;
   document.head.appendChild(css);
 
   const html = `
@@ -281,6 +282,19 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) uyanik(); });
   addEventListener('pointerdown', uyanik, { once: true, passive: true });
 
-  window.__kabuk = { save, tamMi, tamSinir, showTip, ayarAc, tamEkrani, get coachOn() { return coachOn; } };
+  /* ---------- oyun kolu (G111): pencere ve ipucu kartı açıkken kol düğmelerde gezer; menüler ve oyun tuvalde, klavye tuşlarıyla ---------- */
+  let kolTut = false;   // pencereyi kapatan A, bırakılana kadar oyuna geçmez (Ana menü'ye dönen A yeni oyun başlatmasın)
+  const kolPad = () => { const l = navigator.getGamepads ? navigator.getGamepads() : []; for (const g of l) if (g && g.connected && g.buttons.length) return g; return null; };
+  function kolMenu() {
+    const m = ovOpen() || coachOn, g = kolPad();
+    if (m) kolTut = true; else if (kolTut && !(g && g.buttons.some(b => b.pressed))) kolTut = false;
+    if (g && vis('dkOvHelp')) { const y = [g.axes[1], g.axes[3]].find(v => Math.abs(v || 0) > 0.3) || (g.buttons[13] && g.buttons[13].pressed ? 1 : g.buttons[12] && g.buttons[12].pressed ? -1 : 0); if (y) $('dkOvHelp').firstElementChild.scrollTop += y * 9; }
+    return m || kolTut;
+  }
+  const kolIlk = () => $(vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? ($('dkResume').hidden ? 'setLang' : 'dkResume') : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : 'dkCoachOk');
+  function kolGeri() { const id = vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? 'setOk' : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : null; if (id) $(id).click(); return true; }
+  addEventListener('keydown', e => { if (e._oyunKolu && e.code === 'KeyC' && (state === 'mlist' || state === 'select') && !ovOpen()) window.__dkGeri(); });
+
+  window.__kabuk = { surum: APP_VER, kolMenu, kolIlk, kolGeri, save, tamMi, tamSinir, showTip, ayarAc, tamEkrani, get coachOn() { return coachOn; } };
   refresh(); gorunur();
 })();

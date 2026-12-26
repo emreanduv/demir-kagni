@@ -13,7 +13,7 @@ Karagöz-Hacivat brifingiyle başlayan dört bölümlük seferler: yürüyüş, 
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Klasik kumanda (A ateş, B zıpla, C bomba); oyun kolu; WASD/oklar |
 | Session | Sefer 4 bölüm; 1923 bölüm |
-| Engine | Web (tuval) tek dosya + Capacitor; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Web (tuval) tek dosya + Capacitor |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | Klasik koş-ateş et oyunları |
 
