@@ -16,6 +16,11 @@
 <style>
 html,body{margin:0;height:100%;background:#0b0604;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #c{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#kol{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:14px;width:144px;height:144px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,rgba(40,20,8,.18) 40%,rgba(40,20,8,.42) 72%,rgba(255,226,160,.16) 100%);border:2px solid rgba(243,213,138,.6);box-shadow:0 0 0 1px rgba(30,14,4,.45)}
+#kol i{position:absolute;left:50%;top:50%;width:0;height:0;margin:-6px 0 0 -6px;border:6px solid transparent;border-top-width:0;border-bottom:8px solid rgba(255,240,210,.6);transform:rotate(calc(var(--n)*45deg)) translateY(-58px);filter:drop-shadow(0 0 1px rgba(30,14,4,.9))}
+#kol i:nth-child(1){--n:0}#kol i:nth-child(2){--n:1}#kol i:nth-child(3){--n:2}#kol i:nth-child(4){--n:3}#kol i:nth-child(5){--n:4}#kol i:nth-child(6){--n:5}#kol i:nth-child(7){--n:6}#kol i:nth-child(8){--n:7}
+#kol i.on{border-bottom-color:#ffd86a}
+#kolB{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,200,.75),rgba(150,85,35,.75));border:2px solid rgba(255,226,160,.85);box-shadow:0 2px 6px rgba(20,8,0,.5);opacity:.32}#kol.tut #kolB{opacity:.8}
 #pad{position:absolute;inset:0;pointer-events:none;display:none}
 .b{position:absolute;pointer-events:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,200,.22),rgba(60,30,10,.28));border:2px solid rgba(243,213,138,.55);color:rgba(255,240,210,.92);font:800 12px Rubik,sans-serif;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-shadow:0 1px 2px #000;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .b.on{background:radial-gradient(circle at 35% 30%,rgba(255,220,140,.6),rgba(200,90,30,.45));border-color:#ffe2a0}
@@ -25,10 +30,7 @@ html,body{margin:0;height:100%;background:#0b0604;overflow:hidden;touch-action:n
 <body>
 <canvas id="c"></canvas>
 <div id="pad">
-  <div class="b" data-k="left"  style="left:12px;bottom:52px;width:56px;height:56px">◀︎</div>
-  <div class="b" data-k="right" style="left:108px;bottom:52px;width:56px;height:56px">▶︎</div>
-  <div class="b" data-k="up"    style="left:62px;bottom:106px;width:52px;height:52px">▲︎</div>
-  <div class="b" data-k="down"  style="left:62px;bottom:6px;width:52px;height:52px">▼︎</div>
+  <div id="kol"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b id="kolB"></b></div>
   <div class="b" data-k="jump"  style="right:14px;bottom:40px;width:68px;height:68px" id="bJ">ZIPLA</div>
   <div class="b" data-k="fire"  style="right:92px;bottom:14px;width:68px;height:68px" id="bF">ATEŞ</div>
   <div class="b" data-k="bomb"  style="right:58px;bottom:116px;width:54px;height:54px" id="bB">BOMBA</div>
@@ -238,11 +240,24 @@ function toLogical(e){const r=cv.getBoundingClientRect();return{x:((e.clientX-r.
 cv.addEventListener('pointerdown',e=>{ensureAudio();tap=toLogical(e);});
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=toLogical(e);btns.forEach((b,i)=>{if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)msel=i;});});
 let padOn=false;const prevTK={};
-// Düğmenin üstü tek yön; ok tuşlarının arası açıdan okunur: tek parmakla çapraz basılır, kaydırırken yön boşa düşmez.
-function padTus(x,y){const el=document.elementFromPoint(x,y),b=el&&el.closest?el.closest('[data-k]'):null;if(b)return[b.dataset.k];
- const m=k=>{const r=document.querySelector('#pad [data-k='+k+']').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width];},L=m('left'),R=m('right'),dx=x-(L[0]+R[0])/2,dy=y-(L[1]+R[1])/2,o=Math.hypot(dx,dy),q=[];
- if(o<12||o>(R[0]-L[0])/2+R[2])return q;if(dy<-Math.abs(dx)*0.5)q.push('up');if(dy>Math.abs(dx)*0.5)q.push('down');if(dx<-Math.abs(dy)*0.5)q.push('left');if(dx>Math.abs(dy)*0.5)q.push('right');return q;}
-function padTouch(e){ensureAudio();if(!padOn)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,a,input,label,select,#dkCoach,[id^="dkOv"],#rateBox,#mute'))return;e.preventDefault();for(const k of KEYS)TK[k]=0;for(const t of e.touches){for(const k of padTus(t.clientX,t.clientY)){if(!TK[k]&&!prevTK[k])KP[k]=1;TK[k]=1;}}for(const k of KEYS)prevTK[k]=TK[k];document.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',!!TK[b.dataset.k]));}
+// Yuvarlak kol: sekiz yön. Parmak kola basınca kol onu bırakana dek izler; parmak dairenin dışına kaysa da yön sürer.
+let kolId=null;const KOL_BOS=13;
+const kolOrta=()=>{const r=document.getElementById('kol').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2];};
+function kolYon(dx,dy){const q=[];if(Math.hypot(dx,dy)<KOL_BOS)return q;if(dy<-Math.abs(dx)*0.7)q.push('up');if(dy>Math.abs(dx)*0.7)q.push('down');if(dx<-Math.abs(dy)*0.5)q.push('left');if(dx>Math.abs(dy)*0.5)q.push('right');return q;}
+function kolCiz(dx,dy,q){document.getElementById('kol').classList.toggle('tut',kolId!==null);const o=Math.hypot(dx,dy),m=Math.min(1,42/(o||1));document.getElementById('kolB').style.transform='translate('+dx*m+'px,'+dy*m+'px)';
+ const n=q.length?Math.round(Math.atan2((q.includes('right')?1:0)-(q.includes('left')?1:0),(q.includes('up')?1:0)-(q.includes('down')?1:0))/(Math.PI/4)+8)%8:-1;document.querySelectorAll('#kol i').forEach((e,i)=>e.classList.toggle('on',i===n));}
+function kolBirak(){kolId=null;kolCiz(0,0,[]);}
+// Bildirim, arama ya da uygulama değişimi dokunuşun bitişini yutabilir: her şey bırakılmış sayılır.
+function kolSifir(){for(const k of KEYS)TK[k]=prevTK[k]=0;kolBirak();document.querySelectorAll('.b').forEach(b=>b.classList.remove('on'));}
+const odakGitti=()=>{sonDokun=[];kolSifir();};addEventListener('blur',odakGitti);document.addEventListener('visibilitychange',()=>{if(document.hidden)odakGitti();});
+let sonDokun=[];// kart ekranında konmuş, kıpırdamayan parmak oyun başlayınca işlesin diye saklanır
+function padTouch(e){ensureAudio();sonDokun=[...e.touches];if(!padOn)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,a,input,label,select,#dkCoach,[id^="dkOv"],#rateBox,#mute'))return;e.preventDefault();
+ if(kolId!==null&&![...e.touches].some(t=>t.identifier===kolId))kolBirak();
+ if(kolId===null)for(const t of e.touches){const c=kolOrta();if(Math.hypot(t.clientX-c[0],t.clientY-c[1])<c[2]+26){kolId=t.identifier;break;}}
+ for(const k of KEYS)TK[k]=0;let kolda=false;const bas=k=>{if(!TK[k]&&!prevTK[k])KP[k]=1;TK[k]=1;};
+ for(const t of e.touches){if(t.identifier===kolId){kolda=true;const c=kolOrta(),dx=t.clientX-c[0],dy=t.clientY-c[1],q=kolYon(dx,dy);q.forEach(bas);kolCiz(dx,dy,q);continue;}
+  const el=document.elementFromPoint(t.clientX,t.clientY),b=el&&el.closest?el.closest('[data-k]'):null;if(b)bas(b.dataset.k);}
+ if(!kolda&&kolId!==null)kolBirak();for(const k of KEYS)prevTK[k]=TK[k];document.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',!!TK[b.dataset.k]));}
 ['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>document.addEventListener(ev,padTouch,{passive:false}));
 
 // ====== durum ======
@@ -308,7 +323,7 @@ function binekNisan(v,mv){if(K.up)return mv?-Math.PI/4:-Math.PI/2;if(K.down)retu
 function binekNamlu(v,a){const kr=v.kind==='kirat',c=Math.cos(a),q=Math.sin(a),o=v.x+v.w/2;return kr?[o+v.face*(2+10*c),v.y-7+q*20]:[o+v.face*(1+23*c),v.y+2*c+q*18];}
 function updVehicle(){const v=V,p=P,kr=v.kind==='kirat';
  const mv=(K.right?1:0)-(K.left?1:0);v.vx=mv*(kr?2.3:1.5);if(mv)v.face=mv;
- if(K.down&&!K.fire&&pressed('jump')){P.inV=false;V.occ=false;P.y=V.y-26;P.vy=-5;P.onG=false;P.inv=30;V.cool=60;return;}
+ if(K.down&&!K.left&&!K.right&&!K.fire&&pressed('jump')){P.inV=false;V.occ=false;P.y=V.y-26;P.vy=-5;P.onG=false;P.inv=30;V.cool=60;return;}
  if(pressed('jump')&&v.onG){v.vy=kr?-6.5:-5.4;snd('jump');}
  v.x+=v.vx;v.x=clamp(v.x,cam.x,Math.min(cam.x+W,WORLD)-v.w);phys(v);v.wheel+=v.vx*0.12;v.anim+=v.onG?Math.abs(v.vx)*0.22:0.05;
  if(v.cd>0)v.cd--;if(v.ccd>0)v.ccd--;if(v.hit>0)v.hit--;if(v.hint>0)v.hint--;
@@ -1082,7 +1097,7 @@ function drawEnd(win){drawPlay();TQ=[];g.fillStyle='rgba(8,3,0,0.62)';g.fillRect
  btns.forEach((b,i)=>drawBtn(b,i===msel));T(S('made'),W/2,H-12,6,'#ffe9c0','center','#1a0a04');}
 function draw(){g.setTransform(BS,0,0,BS,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';if(EXT){g.fillStyle='#140904';g.fillRect(0,0,W,HT);}
  DOFF=(state==='lang'||state==='title'||state==='play'||state==='win'||state==='over'||state==='end')?EXT:Math.round(EXT/2);TOFF=DOFF;g.setTransform(BS,0,0,BS,0,BS*DOFF);
- const on=isTouch&&state==='play'&&!GBOX;if(on!==padOn){padOn=on;document.getElementById('pad').style.display=on?'block':'none';if(!on)for(const k of KEYS)TK[k]=0;}
+ const on=isTouch&&state==='play'&&!GBOX;if(on!==padOn){padOn=on;document.getElementById('pad').style.display=on?'block':'none';if(!on)kolSifir();else if(sonDokun.length)padTouch({type:'bas',touches:sonDokun,target:null,preventDefault(){}});}
  if(state==='lang')drawLang();else if(state==='title')drawTitle();else if(state==='select')drawSelect();else if(state==='mlist')drawMList();else if(state==='intro'){btns=[];drawIntro();}else if(state==='card'){btns=[];drawCard();}else if(state==='play'){btns=[];drawPlay();}else drawEnd(state==='win');
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(buf,0,0,buf.width,buf.height,ox,oy,W*scale,HT*scale);flushT();}
 let last=performance.now(),acc=0;
