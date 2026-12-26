@@ -10,6 +10,7 @@ on:
 permissions:
   contents: read
 concurrency: { group: "masaustu-${{ github.ref }}", cancel-in-progress: true }
+# Uygulama dosyasının adı Türkçe harfsizdir: macOS'ta ğ, ı, ş geçen paket açılışta çöküyordu; görünen ad Türkçedir.
 jobs:
   derle:
     strategy:
@@ -17,7 +18,7 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, cmd: "dist:win", ad: windows, exe: "desktop/dist/win-unpacked/DemirKagni.exe" }
-          - { os: macos-latest, cmd: "dist:mac", ad: macos, exe: "desktop/dist/mac-universal/Demir Kağnı.app/Contents/MacOS/Demir Kağnı" }
+          - { os: macos-latest, cmd: "dist:mac", ad: macos, exe: "desktop/dist/mac-universal/Demir Kagni.app/Contents/MacOS/Demir Kagni" }
           - { os: ubuntu-latest, cmd: "dist:linux", ad: linux, exe: "desktop/dist/linux-unpacked/DemirKagni" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -47,7 +48,7 @@ jobs:
           else node araclar/masaustu-deneme.cjs "$EXE" goruntu; fi
       - name: macOS imzası (geçici imza; Apple noter onayı yok)
         if: matrix.ad == 'macos'
-        run: codesign --verify --deep --strict --verbose=2 "desktop/dist/mac-universal/Demir Kağnı.app"
+        run: codesign --verify --deep --strict --verbose=2 "desktop/dist/mac-universal/Demir Kagni.app"
       - uses: actions/upload-artifact@v6
         if: always()
         with: { name: "goruntu-${{ matrix.ad }}", path: goruntu, if-no-files-found: ignore, retention-days: 7 }

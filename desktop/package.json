@@ -1,6 +1,6 @@
 {
   "name": "demir-kagni-desktop",
-  "productName": "Demir Kağnı",
+  "productName": "Demir Kagni",
   "version": "1.0.4",
   "description": "Demir Kağnı, yandan kaydırmalı bozkır aksiyonu",
   "author": "Mr. Anduv!",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "com.anduv.demirkagni.desktop",
-    "productName": "Demir Kağnı",
+    "productName": "Demir Kagni",
     "copyright": "© 2026 Mr. Anduv!",
     "directories": {
       "output": "dist",
@@ -63,7 +63,10 @@
       "identity": "-",
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "artifactName": "macos-${version}.${ext}"
+      "artifactName": "macos-${version}.${ext}",
+      "extendInfo": {
+        "CFBundleDisplayName": "Demir Kağnı"
+      }
     },
     "linux": {
       "target": [
