@@ -75,7 +75,7 @@
   /* ---------- kabuk: kağnı ahşabı, bakır halkalar ---------- */
   const stil = document.createElement('style');
   stil.textContent = `
-  .dk-odak{outline:3px solid #ffd34a!important;outline-offset:3px}
+  .dk-gb .dk-odak{outline:3px solid #ffd34a!important;outline-offset:3px}
   body.dk-gb #pad{display:none!important}
   body.dk-gb #rot{display:none!important}
   body.dk-gb{background:#1a0d05}
