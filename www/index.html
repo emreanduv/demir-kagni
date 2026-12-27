@@ -2,7 +2,10 @@
 <html lang="tr">
 <head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="web-kilit.js"></script><script src="his.js"></script><script src="ornek-ses.js"></script>
 <script src="titresim.js"></script><script src="oyun-kolu.js"></script>
-<meta charset="utf-8"><script src="esitle.js"></script>
+<meta charset="utf-8"><script src="esitle.js?v=2"></script><script>/* Kayıt eşitleme penceresi (G84): oyunun dili ve ilerleme satırı. Açılamayan kayıt en düşük sayılır, öne seçilmez. */
+window.ESITLE_SORULAN=/^demirkagni_ilerleme$/;window.ESITLE_DIL=()=>state==='lang'?navigator.language:lang;   // dil sorusu yanıtlanana kadar cihazın dili
+window.ESITLE_OZET=(k,d)=>{const e=d==='en',v=k.demirkagni_ilerleme;let s;try{s=JSON.parse(v)}catch(h){}if(!s||typeof s!=='object')return{metin:v?(e?'Unreadable save':'Açılamayan kayıt'):'',puan:-1};
+const n=(s.acik||0)+1,r=s.esir||0,b=s.best||0;return{metin:(e?'Stage ':'Bölüm ')+n+' · '+r+(e?' prisoners rescued':' esir kurtarıldı')+(b?(e?' · best ':' · en iyi ')+b:''),puan:n*1e5+r+Math.min(b,9e6)/1e7}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Demir Kağnı — Prototip</title>
 <style>
@@ -117,7 +120,7 @@ MISSIONS.push(
 const NC=MISSIONS.length,FI=NC;
 let freeMode=false,campStart=0,newRec=false;
 const DKP='demirkagni_ilerleme';let PROG={acik:0,best:0};try{Object.assign(PROG,JSON.parse(localStorage.getItem(DKP)||'{}'));}catch(e){}
-function progSave(){try{localStorage.setItem(DKP,JSON.stringify(PROG));}catch(e){}}
+function progSave(){if(window.__dkSilindi)return;try{localStorage.setItem(DKP,JSON.stringify(PROG));}catch(e){}}
 
 const TOPLAM=1923,GI=FI+1;let bol=0,mpage=-1;
 const YERLER=[['kapa','Göreme','Göreme'],['van','Van Gölü','Lake Van'],['koy','Kastamonu Yolu','Kastamonu Road'],['kar','Ilgaz Geçidi','Ilgaz Pass'],['kapa','Ürgüp','Ürgüp'],['van','Tatvan','Tatvan'],['koy','Sakarya Kıyısı','Sakarya Banks'],['kar','Sarıkamış','Sarıkamış'],['kapa','Uçhisar','Uçhisar'],['van','Ahlat','Ahlat'],['koy','Eskişehir Ovası','Eskişehir Plain'],['kar','Palandöken','Palandöken'],['kapa','Avanos','Avanos'],['van','Süphan Eteği','Foot of Süphan'],['koy','Dumlupınar','Dumlupınar'],['kar','Kop Dağı','Mount Kop'],['kapa','Ihlara Vadisi','Ihlara Valley'],['van','Erciş','Erciş'],['koy','Polatlı','Polatlı'],['kar','Erzurum Yaylası','Erzurum Plateau']];
@@ -228,7 +231,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyM')toggleMusic();});
 const KEYS=['left','right','up','down','fire','jump','bomb','enter'];
 const KB={},TK={},K={},prev={},KP={};
 const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',KeyZ:'fire',KeyJ:'fire',KeyX:'jump',KeyK:'jump',Space:'jump',KeyC:'bomb',KeyL:'bomb',Enter:'enter'};
-addEventListener('keydown',e=>{ensureAudio();const k=KM[e.code];if(k){if(!KB[k])KP[k]=1;KB[k]=1;e.preventDefault();}});
+addEventListener('keydown',e=>{ensureAudio();if(!e._oyunKolu&&(e.code==='Enter'||e.code==='Space')&&e.target.closest&&e.target.closest('.dk-ov button'))return;/* pencerede klavye: seçili düğmeye tarayıcı basar */const k=KM[e.code];if(k){if(!KB[k])KP[k]=1;KB[k]=1;e.preventDefault();}});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)KB[k]=0;});
 /* Oyun kolu (G111): kol klavye tuşlarına çevrilir. A zıpla, X/RT ateş, B/LT bomba, Start mola, Select onay */
 if(window.OyunKolu)OyunKolu.kur({esle:{a:'KeyX',b:'KeyC',x:'KeyZ',y:'KeyC',lb:'KeyC',rb:'KeyZ',lt:'KeyC',rt:'KeyZ',geri:'Enter',baslat:'KeyP'},
