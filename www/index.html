@@ -5,7 +5,7 @@
 <meta charset="utf-8"><script src="esitle.js?v=2"></script><script>/* Kayıt eşitleme penceresi (G84): oyunun dili ve ilerleme satırı. Açılamayan kayıt en düşük sayılır, öne seçilmez. */
 window.ESITLE_SORULAN=/^demirkagni_ilerleme$/;window.ESITLE_DIL=()=>state==='lang'?navigator.language:lang;   // dil sorusu yanıtlanana kadar cihazın dili
 window.ESITLE_OZET=(k,d)=>{const e=d==='en',v=k.demirkagni_ilerleme;let s;try{s=JSON.parse(v)}catch(h){}if(!s||typeof s!=='object')return{metin:v?(e?'Unreadable save':'Açılamayan kayıt'):'',puan:-1};
-const n=(s.acik||0)+1,r=s.esir||0,b=s.best||0;return{metin:(e?'Stage ':'Bölüm ')+n+' · '+r+(e?' prisoners rescued':' esir kurtarıldı')+(b?(e?' · best ':' · en iyi ')+b:''),puan:n*1e4+r+Math.min(b,9e6)/1e7}};</script>
+const n=(s.acik||0)+1,r=s.esir||0,b=s.best||0;return{metin:(e?'Stage ':'Bölüm ')+n+' · '+r+(e?' prisoners rescued':' esir kurtarıldı')+(b?(e?' · best ':' · en iyi ')+b:''),puan:n*5e3+r*10+b}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Demir Kağnı — Prototip</title>
 <style>
