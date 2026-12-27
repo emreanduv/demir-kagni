@@ -203,8 +203,15 @@
   };
   addEventListener('keydown', e => {
     if (e.code !== 'Escape' && e.code !== 'KeyP') return;
+    if (!$('dkOvSil').hidden) { $('silHayir').click(); return; }   // sorudan ayarlara dönülür
     if (ovOpen()) { OVS.forEach(id => $(id).hidden = true); return; }
     if (state !== 'lang') ayarAc();
+  });
+  /* Tab açık pencerenin düğmelerinde döner; arkadaki düğmelere geçmez */
+  addEventListener('keydown', e => {
+    const id = e.key === 'Tab' && OVS.slice().reverse().find(k => $(k) && !$(k).hidden); if (!id) return;
+    const l = [...$(id).querySelectorAll('button:not([disabled]),a[href]')].filter(b => b.offsetParent !== null); if (!l.length) return;
+    e.preventDefault(); const i = l.indexOf(document.activeElement); l[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus();
   });
   /* Arka plana geçince oyun kendiliğinden molaya girer (G128) */
   document.addEventListener('visibilitychange', () => {
@@ -274,12 +281,14 @@
     const dy = Math.max(8 - q.top, Math.min(innerHeight - 8 - q.bottom, r.top + r.height / 2 - v.top - v.height / 2));
     p.style.transform = `translateY(${dy}px)`; $('silHayir').focus();
   });
-  on('silHayir', () => { $('dkOvSil').hidden = true; ayarAc(); });
+  on('silHayir', () => { $('dkOvSil').hidden = true; ayarAc(); $('setErase').focus(); });
   on('silEvet', () => {
     if (window.__dkSilindi || Date.now() - silAn < 600) return;
     window.__dkSilindi = true;
+    // "anahtar·t / ·h" iCloud silme işaretidir, kalır: silinirse kaybolan bir bulut yazımından sonra eski kayıt geri gelir. Ses, grafik, titreşim varsayılana döner.
     try {
-      Object.keys(localStorage).filter(k => k.indexOf('demirkagni') === 0).forEach(k => localStorage.removeItem(k));
+      Object.keys(localStorage).filter(k => k.indexOf('demirkagni') === 0 && !/·[th]$/.test(k)).forEach(k => localStorage.removeItem(k));
+      ['mranduv_ses_ayar', 'mranduv_grafik', 'mranduv_grafik_oto', 'mranduv_yazi', 'mrAnduvTitresim', 'mrAnduvHis', 'mrAnduvFM'].forEach(k => localStorage.removeItem(k));
       if (save.tam) localStorage.setItem(KEY, JSON.stringify({ tam: true }));
     } catch (e) {}
     location.reload();
@@ -310,7 +319,7 @@
     if (g && vis('dkOvHelp')) { const y = [g.axes[1], g.axes[3]].find(v => Math.abs(v || 0) > 0.3) || (g.buttons[13] && g.buttons[13].pressed ? 1 : g.buttons[12] && g.buttons[12].pressed ? -1 : 0); if (y) $('dkOvHelp').firstElementChild.scrollTop += y * 9; }
     return m || kolTut;
   }
-  const kolIlk = () => $(vis('dkOvSil') ? 'silHayir' : vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? ($('dkResume').hidden ? 'setLang' : 'dkResume') : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : 'dkCoachOk');
+  const kolIlk = () => vis('dkOvSet') && document.activeElement === $('setErase') ? $('setErase') : $(vis('dkOvSil') ? 'silHayir' : vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? ($('dkResume').hidden ? 'setLang' : 'dkResume') : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : 'dkCoachOk');
   function kolGeri() { const id = vis('dkOvSil') ? 'silHayir' : vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? 'setOk' : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : null; if (id) $(id).click(); return true; }
   addEventListener('keydown', e => { if (e._oyunKolu && e.code === 'KeyC' && (state === 'mlist' || state === 'select') && !ovOpen()) window.__dkGeri(); });
 
