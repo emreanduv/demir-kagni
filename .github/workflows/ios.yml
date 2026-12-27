@@ -5,7 +5,7 @@ on:
     inputs:
       version_name:
         description: "Sürüm adı (ör. 0.4.0)"
-        default: "0.4.0"
+        default: "1.0.8"
   push:
     branches: [main]
     paths: ['store/TESTFLIGHT']
