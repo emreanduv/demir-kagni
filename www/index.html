@@ -235,7 +235,7 @@ addEventListener('keydown',e=>{ensureAudio();if(!e._oyunKolu&&(e.code==='Enter'|
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)KB[k]=0;});
 /* Oyun kolu (G111): kol klavye tuşlarına çevrilir. A zıpla, X/RT ateş, B/LT bomba, Start mola, Select onay */
 if(window.OyunKolu)OyunKolu.kur({esle:{a:'KeyX',b:'KeyC',x:'KeyZ',y:'KeyC',lb:'KeyC',rb:'KeyZ',lt:'KeyC',rt:'KeyZ',geri:'Enter',baslat:'KeyP'},
- menu:()=>!!(window.__kabuk&&__kabuk.kolMenu()),ilk:()=>__kabuk.kolIlk(),geriMenu:()=>__kabuk.kolGeri(),dil:()=>lang});
+ menu:()=>!!(window.__kabuk&&__kabuk.kolMenu()),ilk:()=>__kabuk.kolIlk(),geriMenu:()=>__kabuk.kolGeri(),dil:()=>lang,koptu:()=>__kabuk.arkaMola()});
 addEventListener('blur',()=>{for(const k of KEYS){KB[k]=0;TK[k]=0;}});
 const pressed=k=>K[k]&&!prev[k];
 let tap=null;
