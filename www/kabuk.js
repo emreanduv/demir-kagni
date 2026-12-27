@@ -10,7 +10,7 @@
   const CAP = window.Capacitor;
   const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   const plat = native ? CAP.getPlatform() : (/Electron/i.test(navigator.userAgent) ? 'steam' : /OculusBrowser|Quest/i.test(navigator.userAgent) ? 'quest' : 'web');
-  const APP_VER = '1.0.7';
+  const APP_VER = '1.0.8';
   const DESTEK = '__DESTEK_EPOSTA__';
   const SHARE_URL = 'https://emreanduv.github.io/demir-kagni/';
   const TAM_URUN = 'com.anduv.demirkagni.tamsurum';
@@ -223,10 +223,11 @@
   });
 
   /* ---------- görünürlük ---------- */
-  let sonDurum = '';
+  let sonDurum = '', sonDil = null;
   function gorunur() {
     const d = state + '|' + ovOpen() + '|' + coachOn;
     if (d === sonDurum) return; sonDurum = d;
+    if (sonDil !== lang) { sonDil = lang; refresh(); }   // açılıştaki dil sorusundan sonra düğmeler de o dilde
     $('dkSet').hidden = state === 'lang';
     $('dkShare').hidden = state !== 'title';
     $('dkWin').hidden = state !== 'win' || ovOpen();
