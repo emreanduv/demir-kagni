@@ -23,7 +23,6 @@ BildirimOrtak.kur({
     ]
   },
   ayarSatiri: '#setHelp',
-  silDugmesi: '#setErase',
   kayitAnahtari: /^demirkagni_v1$/,
   renk: { zemin: '#1c1611', yazi: '#f2e8d6', vurgu: '#d39a3c' }
 });

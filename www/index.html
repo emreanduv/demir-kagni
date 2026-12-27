@@ -117,7 +117,7 @@ MISSIONS.push(
 const NC=MISSIONS.length,FI=NC;
 let freeMode=false,campStart=0,newRec=false;
 const DKP='demirkagni_ilerleme';let PROG={acik:0,best:0};try{Object.assign(PROG,JSON.parse(localStorage.getItem(DKP)||'{}'));}catch(e){}
-function progSave(){try{localStorage.setItem(DKP,JSON.stringify(PROG));}catch(e){}}
+function progSave(){if(window.__dkSilindi)return;try{localStorage.setItem(DKP,JSON.stringify(PROG));}catch(e){}}
 
 const TOPLAM=1923,GI=FI+1;let bol=0,mpage=-1;
 const YERLER=[['kapa','Göreme','Göreme'],['van','Van Gölü','Lake Van'],['koy','Kastamonu Yolu','Kastamonu Road'],['kar','Ilgaz Geçidi','Ilgaz Pass'],['kapa','Ürgüp','Ürgüp'],['van','Tatvan','Tatvan'],['koy','Sakarya Kıyısı','Sakarya Banks'],['kar','Sarıkamış','Sarıkamış'],['kapa','Uçhisar','Uçhisar'],['van','Ahlat','Ahlat'],['koy','Eskişehir Ovası','Eskişehir Plain'],['kar','Palandöken','Palandöken'],['kapa','Avanos','Avanos'],['van','Süphan Eteği','Foot of Süphan'],['koy','Dumlupınar','Dumlupınar'],['kar','Kop Dağı','Mount Kop'],['kapa','Ihlara Vadisi','Ihlara Valley'],['van','Erciş','Erciş'],['koy','Polatlı','Polatlı'],['kar','Erzurum Yaylası','Erzurum Plateau']];
