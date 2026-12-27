@@ -149,7 +149,8 @@ try:
     if not (mp and mp.get('data')):
         pps=hepsi(f'v1/apps/{AID}/appPricePoints?filter[territory]=USA&limit=200')
         free=next((p for p in pps if float(p['attributes']['customerPrice'])==0),None)
-        if free and api('POST','v1/appPriceSchedules',{'data':{'type':'appPriceSchedules','relationships':{'app':{'data':{'type':'apps','id':AID}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},'manualPrices':{'data':[{'type':'appPrices','id':'${f}'}]}}},
+        if not free: log.append('indirme: Apple listesinde ücretsiz fiyat bulunamadı, fiyat yazılmadı')
+        elif api('POST','v1/appPriceSchedules',{'data':{'type':'appPriceSchedules','relationships':{'app':{'data':{'type':'apps','id':AID}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},'manualPrices':{'data':[{'type':'appPrices','id':'${f}'}]}}},
             'included':[{'type':'appPrices','id':'${f}','attributes':{'startDate':None},'relationships':{'appPricePoint':{'data':{'type':'appPricePoints','id':free['id']}}}}]}) is not None: ok('indirme ücretsiz (Tam Sürüm 1,99 $ oyun içinde)')
     else: ok('indirme fiyatı zaten ayarlı')
 
@@ -180,7 +181,8 @@ try:
         if not (ps and ps.get('data')):
             pps=hepsi(f'v2/inAppPurchases/{IP}/pricePoints?filter[territory]=USA&limit=200')
             pp=next((p for p in pps if p['attributes']['customerPrice'] in ('1.99','1.990')),None)
-            if pp and api('POST','v1/inAppPurchasePriceSchedules',{'data':{'type':'inAppPurchasePriceSchedules','relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':IP}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},'manualPrices':{'data':[{'type':'inAppPurchasePrices','id':'${p}'}]}}},
+            if not pp: log.append('Tam Sürüm: Apple listesinde 1,99 $ fiyatı bulunamadı, fiyat yazılmadı')
+            elif api('POST','v1/inAppPurchasePriceSchedules',{'data':{'type':'inAppPurchasePriceSchedules','relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':IP}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},'manualPrices':{'data':[{'type':'inAppPurchasePrices','id':'${p}'}]}}},
                 'included':[{'type':'inAppPurchasePrices','id':'${p}','attributes':{'startDate':None},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':pp['id']}}}}]}) is not None: ok('Tam Sürüm fiyatı 1,99 $ (diğer ülkeler Apple eşdeğeri)')
         else: ok('Tam Sürüm fiyatı zaten ayarlı')
         ia=api('GET',f'v2/inAppPurchases/{IP}/inAppPurchaseAvailability',yok=True)

@@ -5,9 +5,6 @@ on:
       version_name:
         description: "Sürüm adı (ör. 1.0.0)"
         default: "1.0.0"
-  push:
-    branches: [main]
-    paths: [store/ANDROID]
 permissions:
   contents: write
 jobs:
