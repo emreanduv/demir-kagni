@@ -19,6 +19,10 @@
   /* ---------- kayıt ---------- */
   let save = { rh: [], rated: false, rateAsked: 0, tam: false };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  /* Tam Sürüm hakkı ayrı anahtarda da durur: eşitlemede öteki kayıt seçilse ya da kayıt başka cihazda silinse de kaybolmaz (·t: gerçek değişiklik, iCloud'a da gider) */
+  const TAMK = 'demirkagni_tam';
+  function tamKoru() { try { if (localStorage.getItem(TAMK)) save.tam = true; else if (save.tam) { localStorage.setItem(TAMK, '1'); localStorage.setItem(TAMK + '·t', String(Date.now())); } } catch (e) {} }
+  tamKoru();
   const persist = () => { if (window.__dkSilindi) return; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
   const seen = k => save.rh.includes(k);
   const markSeen = k => { if (!seen(k)) { save.rh.push(k); persist(); } };
@@ -146,7 +150,7 @@
   // 38 kuralı (G142): sınır ilk hesaplandığında kaydedilir; h = ulaşılan en yüksek bölüm (1'den sayılır)
   const tamSinir = () => { if (!save.sinir38) { const h = (typeof PROG !== 'undefined' ? PROG.acik : 0) + 1; save.sinir38 = 38 * Math.max(1, Math.ceil(h / 38)); persist(); } return save.sinir38; };
   let tamSonra = null, tamFiyat = '';
-  function tamAc() { save.tam = true; persist(); refresh(); }
+  function tamAc() { save.tam = true; tamKoru(); persist(); refresh(); }
   async function tamFiyatOku() { if (!NP()) return ''; try { const r = await NP().getProducts({ productIdentifiers: [TAM_URUN], productType: 'inapp' }); return (r && r.products && r.products[0] && r.products[0].priceString) || ''; } catch (e) { return ''; } }
   async function tamSatinAl() { if (!NP()) return false; try { const r = await NP().purchaseProduct({ productIdentifier: TAM_URUN, productType: 'inapp', quantity: 1 }); if (r && r.transactionId) { tamAc(); return true; } } catch (e) {} return false; }
   async function tamGeriYukle() { if (!NP()) return false; try { try { await NP().restorePurchases(); } catch (e) {} const r = await NP().getPurchases({ productType: 'inapp' }); if (((r && r.purchases) || []).some(p => p.productIdentifier === TAM_URUN)) { tamAc(); return true; } } catch (e) {} return false; }
@@ -279,7 +283,7 @@
     if (window.__dkSilindi || Date.now() - silAn < 600) return;
     window.__dkSilindi = true;
     try {
-      Object.keys(localStorage).filter(k => k.indexOf('demirkagni') === 0).forEach(k => localStorage.removeItem(k));
+      Object.keys(localStorage).filter(k => k.indexOf('demirkagni') === 0 && k.indexOf(TAMK) !== 0).forEach(k => localStorage.removeItem(k));
       if (save.tam) localStorage.setItem(KEY, JSON.stringify({ tam: true }));
     } catch (e) {}
     location.reload();

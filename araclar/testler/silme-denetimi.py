@@ -49,8 +49,9 @@ class Sunucu(http.server.SimpleHTTPRequestHandler):
 
 
 class Oyun:
+    # Kayıt silmeden önce iCloud'da da durur: esitle.js v2, iCloud boş görünürken ilk bir dakika hiçbir şey göndermez
     def __init__(self, b, port, dil="tr", boy=(390, 844), tam=True):
-        self.bulut = {}; self.ctx = b.new_context(viewport=dict(width=boy[0], height=boy[1]), service_workers="block"); c = self.ctx
+        self.bulut = {k: json.dumps(dict(t=1, v=v)) for k, v in kayit(dil, tam).items()}; self.ctx = b.new_context(viewport=dict(width=boy[0], height=boy[1]), service_workers="block"); c = self.ctx
         c.expose_function("__bulutYaz", lambda j: self.bulut.update(json.loads(j))); c.expose_function("__bulutOku", lambda: json.dumps(self.bulut))
         c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("http://127.0.0.1", "data:", "blob:")) else r.abort())
         c.add_init_script(KABUK); c.add_init_script("if (!localStorage.__ekildi) { const k = %s; for (const a in k) Storage.prototype.setItem.call(localStorage, a, k[a]); localStorage.__ekildi = 1; }" % json.dumps(kayit(dil, tam)))
