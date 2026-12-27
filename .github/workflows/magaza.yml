@@ -1,11 +1,9 @@
-name: App Store sayfasını hazırla (2. satır "gonder" ise incelemeye gönderir)
+name: App Store sayfasını hazırla (elle; göndermez)
+# İncelemeye gönderim burada yok: malazgirt-akincilari > magaza-gonder. Yapılamayan adım varsa iş kırmızı biter.
 on:
   workflow_dispatch:
     inputs:
       version: { description: "Sürüm (ör. 0.5.0)", required: true }
-  push:
-    branches: [main]
-    paths: [store/MAGAZA]
 permissions:
   contents: write
 env:
@@ -21,11 +19,8 @@ jobs:
       - name: Sayfayı hazırla
         env:
           P8: ${{ secrets.ASC_KEY_P8 }}
-          VERSION_IN: ${{ inputs.version }}
-        run: |
-          V="$VERSION_IN"; [ -n "$V" ] || V=$(head -1 store/MAGAZA)
-          G=0; sed -n 2p store/MAGAZA | grep -qi gonder && G=1
-          VERSION="$V" GONDER="$G" python3 araclar/asc_magaza.py
+          VERSION: ${{ inputs.version }}
+        run: python3 araclar/asc_magaza.py
       - name: Durumu durum-magaza dalına yaz
         if: always()
         run: |
