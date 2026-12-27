@@ -19,9 +19,9 @@
   /* ---------- kayıt ---------- */
   let save = { rh: [], rated: false, rateAsked: 0, tam: false };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-  /* Tam Sürüm hakkı ayrı anahtarda da durur: eşitlemede öteki kayıt seçilse ya da kayıt başka cihazda silinse de kaybolmaz (·t: gerçek değişiklik, iCloud'a da gider) */
+  /* Tam Sürüm hakkı ayrı anahtarda da durur: eşitlemede öteki kayıt seçilse ya da kayıt başka cihazda silinse de kaybolmaz; yedekteki kayıttan da alınır (·t: gerçek değişiklik, iCloud'a da gider) */
   const TAMK = 'demirkagni_tam';
-  function tamKoru() { try { if (localStorage.getItem(TAMK)) save.tam = true; else if (save.tam) { localStorage.setItem(TAMK, '1'); localStorage.setItem(TAMK + '·t', String(Date.now())); } } catch (e) {} }
+  function tamKoru(){try{const L=localStorage;if(!L.getItem(TAMK)&&(save.tam||['·eski','·eski2','·eski3','·eski0'].some(x=>/"tam":true/.test(L.getItem(KEY+x))))){L.setItem(TAMK,'1');L.setItem(TAMK+'·t',String(Date.now()));}if(L.getItem(TAMK))save.tam=true;}catch(e){}}
   tamKoru();
   const persist = () => { if (window.__dkSilindi) return; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
   const seen = k => save.rh.includes(k);
