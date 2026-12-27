@@ -2,20 +2,22 @@
 # sürüm, derleme, TR/EN metinler, alt başlık, gizlilik/destek, ekran görüntüleri (iPhone 6.7" + iPad 13"), inceleme notu,
 # kategori (Oyun > Aksiyon, Macera), yaş derecelendirmesi, içerik hakları, fiyat (ücretsiz indirme), satış bölgeleri (Çin anakarası hariç),
 # uygulama içi satın alma "Tam Sürüm" (tek seferlik, 1,99 $; yerelleştirme, fiyat, bölgeler, inceleme görseli).
-# GONDER=1 ise (store/MAGAZA 2. satır "gonder") Tam Sürüm'le birlikte incelemeye gönderir; Uygulama Gizliliği formunun API'si yoktur.
+# İncelemeye GÖNDERMEZ (gönderim: malazgirt-akincilari > magaza-gonder). Yapılamayan adım varsa kırmızı biter; Uygulama Gizliliği formunun API'si yoktur.
 import jwt, time, json, os, glob, hashlib, urllib.request, urllib.error
 KID=os.environ['ASC_KEY_ID']; ISS=os.environ['ASC_ISSUER_ID']; BUNDLE=os.environ.get('BUNDLE','com.anduv.demirkagni')
-VER=os.environ['VERSION']; GONDER=os.environ.get('GONDER')=='1'; EKRAN=os.environ.get('EKRAN','1')=='1'
+VER=os.environ['VERSION']; EKRAN=os.environ.get('EKRAN','1')=='1'
 KEY=os.environ.get('P8') or open(os.path.expanduser(f'~/private_keys/AuthKey_{KID}.p8')).read()
 M=json.load(open('store/dk/metin.json')); URL=M['url']; DESTEK=M['destek']; VITRIN='https://emreanduv.github.io/demir-kagni/'
 log=[]; out={'adimlar':[]}
 def ok(s): out['adimlar'].append(s); print('✓',s)
 def tok(): return jwt.encode({'iss':ISS,'iat':int(time.time()),'exp':int(time.time())+900,'aud':'appstoreconnect-v1'},KEY,algorithm='ES256',headers={'kid':KID})
-def api(m,p,b=None):
+def api(m,p,b=None,yok=False):   # yok: kayıt henüz yoksa Apple 404 döner, bu hata sayılmaz
     r=urllib.request.Request('https://api.appstoreconnect.apple.com/'+p,method=m,data=json.dumps(b).encode() if b is not None else None,headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'})
     try:
         with urllib.request.urlopen(r) as f: t=f.read(); return json.loads(t) if t else {}
-    except urllib.error.HTTPError as e: msg=f'{m} {p} -> {e.code} {e.read().decode()[:4000]}'; log.append(msg); print('✗',msg); return None
+    except urllib.error.HTTPError as e:
+        if yok and e.code==404: return None
+        msg=f'{m} {p} -> {e.code} {e.read().decode()[:4000]}'; log.append(msg); print('✗',msg); return None
 def hepsi(p):
     res=[]
     while p:
@@ -72,6 +74,7 @@ try:
         'primarySubcategoryOne':{'data':{'type':'appCategories','id':'GAMES_ACTION'}},
         'primarySubcategoryTwo':{'data':{'type':'appCategories','id':'GAMES_ADVENTURE'}}}}}) is not None: ok('kategori: Oyunlar > Aksiyon, Macera')
     ar=api('GET',f'v1/appInfos/{IID}/ageRatingDeclaration')
+    if not (ar and ar.get('data')): log.append('yaş derecelendirmesi okunamadı, yazılmadı')
     if ar and ar.get('data'):
         AR=ar['data']['id']; mevcut=ar['data']['attributes']; yas_ok=0
         ENUM={'alcoholTobaccoOrDrugUseOrReferences':'NONE','contests':'NONE','gamblingSimulated':'NONE','horrorOrFearThemes':'NONE',
@@ -80,10 +83,10 @@ try:
                'violenceRealistic':'NONE','violenceRealisticProlongedGraphicOrSadistic':'NONE','gunsOrOtherWeapons':'FREQUENT_OR_INTENSE'}
         ATLA={'ageRatingOverride','ageRatingOverrideV2','developerAgeRatingInfoUrl','gracRatingClassificationNumber','kidsAgeBand','koreaAgeRatingOverride'}
         at={k:(ENUM[k] if k in ENUM else False) for k in mevcut if k not in ATLA}
-        import re as _re
+        import re as _re; yas0=len(log)   # reddedilen alanlar düzeltilip yeniden denenir; sonunda geçtiyse hata sayılmaz
         for deneme in range(6):
             n0=len(log); r=api('PATCH',f'v1/ageRatingDeclarations/{AR}',{'data':{'type':'ageRatingDeclarations','id':AR,'attributes':at}})
-            if r is not None: yas_ok=len(at); break
+            if r is not None: yas_ok=len(at); del log[yas0:]; break
             hata=' '.join(log[n0:]); bad=set(_re.findall(r'"pointer" : "/data/attributes/(\w+)"',hata))
             if not bad: break
             for k in bad:
@@ -128,11 +131,11 @@ try:
                 ok(f"{l['attributes']['locale']} {on}: {n} görsel")
 
     # --- inceleme notu
-    rd=api('GET',f'v1/appStoreVersions/{VID}/appStoreReviewDetail')
+    rd=api('GET',f'v1/appStoreVersions/{VID}/appStoreReviewDetail',yok=True)
     at={'notes':M['inceleme_notu'],'demoAccountRequired':False}
     # iletişim: Emre'nin Malazgirt Akıncıları'na kendi girdiği bilgiler (değerler yazdırılmaz, depoya girmez)
     for x in (api('GET','v1/apps/6822718671/appStoreVersions?limit=5') or {}).get('data',[]):
-        d=api('GET',f"v1/appStoreVersions/{x['id']}/appStoreReviewDetail")
+        d=api('GET',f"v1/appStoreVersions/{x['id']}/appStoreReviewDetail",yok=True)
         a0=(d or {}).get('data') and d['data']['attributes']
         if a0 and a0.get('contactPhone'):
             at.update({k:a0[k] for k in ('contactFirstName','contactLastName','contactPhone','contactEmail') if a0.get(k)}); ok('inceleme iletişimi Malazgirt kaydından alındı'); break
@@ -142,7 +145,7 @@ try:
         ok('inceleme notu'); a=r['data']['attributes']; out['inceleme_iletisim']={k:bool(a.get(k)) for k in ('contactFirstName','contactLastName','contactPhone','contactEmail')}
 
     # --- fiyat: ücretsiz indirme (satış oyun içinde Tam Sürüm ile)
-    mp=api('GET',f'v1/appPriceSchedules/{AID}/manualPrices?include=appPricePoint&limit=5')
+    mp=api('GET',f'v1/appPriceSchedules/{AID}/manualPrices?include=appPricePoint&limit=5',yok=True)
     if not (mp and mp.get('data')):
         pps=hepsi(f'v1/apps/{AID}/appPricePoints?filter[territory]=USA&limit=200')
         free=next((p for p in pps if float(p['attributes']['customerPrice'])==0),None)
@@ -151,7 +154,7 @@ try:
     else: ok('indirme fiyatı zaten ayarlı')
 
     # --- satış bölgeleri (Çin anakarası hariç: oyun lisansı gerekir)
-    av=api('GET',f'v1/apps/{AID}/appAvailabilityV2')
+    av=api('GET',f'v1/apps/{AID}/appAvailabilityV2',yok=True)
     if not (av and av.get('data')):
         inc=[{'type':'territoryAvailabilities','id':'${'+t+'}','attributes':{'available':t!='CHN'},'relationships':{'territory':{'data':{'type':'territories','id':t}}}} for t in TER]
         if api('POST','v2/appAvailabilities',{'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':AID}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':x['id']} for x in inc]}}},'included':inc}) is not None: ok(f'{len(SATIS)} bölgede satış (Çin anakarası hariç)')
@@ -173,35 +176,21 @@ try:
             var=next((x for x in il if x['attributes']['locale'].startswith(kod)),None); at=I[kod]
             if var: api('PATCH',f"v1/inAppPurchaseLocalizations/{var['id']}",{'data':{'type':'inAppPurchaseLocalizations','id':var['id'],'attributes':at}})
             elif api('POST','v1/inAppPurchaseLocalizations',{'data':{'type':'inAppPurchaseLocalizations','attributes':dict(at,locale=loc),'relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':IP}}}}}) is not None: ok('Tam Sürüm metni '+loc)
-        ps=api('GET',f'v2/inAppPurchases/{IP}/iapPriceSchedule')
+        ps=api('GET',f'v2/inAppPurchases/{IP}/iapPriceSchedule',yok=True)
         if not (ps and ps.get('data')):
             pps=hepsi(f'v2/inAppPurchases/{IP}/pricePoints?filter[territory]=USA&limit=200')
             pp=next((p for p in pps if p['attributes']['customerPrice'] in ('1.99','1.990')),None)
             if pp and api('POST','v1/inAppPurchasePriceSchedules',{'data':{'type':'inAppPurchasePriceSchedules','relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':IP}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},'manualPrices':{'data':[{'type':'inAppPurchasePrices','id':'${p}'}]}}},
                 'included':[{'type':'inAppPurchasePrices','id':'${p}','attributes':{'startDate':None},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':pp['id']}}}}]}) is not None: ok('Tam Sürüm fiyatı 1,99 $ (diğer ülkeler Apple eşdeğeri)')
         else: ok('Tam Sürüm fiyatı zaten ayarlı')
-        ia=api('GET',f'v2/inAppPurchases/{IP}/inAppPurchaseAvailability')
+        ia=api('GET',f'v2/inAppPurchases/{IP}/inAppPurchaseAvailability',yok=True)
         if not (ia and ia.get('data')):
             if api('POST','v1/inAppPurchaseAvailabilities',{'data':{'type':'inAppPurchaseAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':IP}},'availableTerritories':{'data':[{'type':'territories','id':t} for t in SATIS]}}}}) is not None: ok('Tam Sürüm satış bölgeleri')
-        rs=api('GET',f'v2/inAppPurchases/{IP}/appStoreReviewScreenshot')
+        rs=api('GET',f'v2/inAppPurchases/{IP}/appStoreReviewScreenshot',yok=True)
         if not (rs and rs.get('data')):
             if yukle_dosya('v1/inAppPurchaseAppStoreReviewScreenshots','inAppPurchaseV2','inAppPurchases',IP,'store/dk/iap-inceleme.jpg','inAppPurchaseAppStoreReviewScreenshots'): ok('Tam Sürüm inceleme görseli')
         out['tam_surum_durum']=(api('GET',f'v2/inAppPurchases/{IP}') or {}).get('data',{}).get('attributes',{}).get('state')
-    # --- incelemeye gönder (yalnız store/MAGAZA ikinci satırı "gonder" ise; Emre'nin isteği, 2 Ara 2026)
-    if GONDER and iap:
-        st=(api('GET',f'v2/inAppPurchases/{IP}') or {}).get('data',{}).get('attributes',{}).get('state')
-        iok=st not in ('MISSING_METADATA','DEVELOPER_ACTION_NEEDED')
-        if st=='READY_TO_SUBMIT':
-            iok=api('POST','v1/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':IP}}}}}) is not None
-            if iok: ok('Tam Sürüm incelemeye eklendi')
-        if not iok: ok('Tam Sürüm eklenemedi; sürüm gönderilmedi')
-        else:
-            acik=[x for x in (api('GET',f'v1/reviewSubmissions?filter[app]={AID}&filter[platform]=IOS&limit=10') or {}).get('data',[]) if x['attributes']['state'] in ('READY_FOR_REVIEW','UNRESOLVED_ISSUES')]
-            RS=acik[0]['id'] if acik else ((api('POST','v1/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}}) or {}).get('data') or {}).get('id')
-            if RS:
-                items=(api('GET',f'v1/reviewSubmissions/{RS}/items') or {}).get('data',[])
-                if not items: api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
-                if api('PATCH',f'v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}}) is not None: ok('İNCELEMEYE GÖNDERİLDİ')
     out['son']=[x['attributes']['versionString']+' '+x['attributes']['appStoreState'] for x in api('GET',f'v1/apps/{AID}/appStoreVersions?filter[platform]=IOS&limit=3')['data']]
 finally:
     bitir()
+if log: raise SystemExit(f'::error::{len(log)} adım yapılamadı: '+log[0][:300].replace('\n',' '))
