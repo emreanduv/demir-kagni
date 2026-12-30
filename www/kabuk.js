@@ -19,7 +19,7 @@
   /* ---------- kayıt ---------- */
   let save = { rh: [], rated: false, rateAsked: 0, tam: false };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+  const persist = () => { if (window.__dkSilindi) return; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
   const seen = k => save.rh.includes(k);
   const markSeen = k => { if (!seen(k)) { save.rh.push(k); persist(); } };
 
@@ -27,7 +27,7 @@
   const TX = {
     tr: {
       set: 'Ayarlar', pause: 'Mola', resume: 'Devam', lang: 'Dil: Türkçe', music: 'Müzik', on: 'açık', off: 'kapalı', disMz: 'Kendi müziğim', mzOto: 'Otomatik', mzHep: 'Her zaman',
-      help: 'Nasıl Oynanır', rate: '★ Puan ver', feed: 'Bize yaz', erase: 'Verilerimi sil', eraseSure: 'Emin misin? Bir daha dokun',
+      help: 'Nasıl Oynanır', rate: '★ Puan ver', feed: 'Bize yaz', erase: 'Verilerimi sil', silTtl: 'Verilerin silinsin mi?', silTxt: 'Bölümler, rekor, rehber ve ayarlar bu cihazdan ve varsa iCloud kopyasından silinir; geri alınamaz. Tam Sürüm satın alımın kalır.', silEvet: 'Evet, sil', silHayir: 'Vazgeç',
       home: 'Ana menü', ok: 'Tamam', share: 'Arkadaşına öner', winShare: 'Zaferi paylaş', copied: 'Bağlantı kopyalandı',
       shareText: 'Demir Kağnı: kağnıyla bozkırda aksiyon! Bir Mr. Anduv! yapımı.', guideReset: 'Rehber baştan gösterilecek',
       guideAgain: 'Rehberi baştan göster', tam: '★ Tam Sürüm', restore: 'Satın alımı geri yükle', later: 'Sonra',
@@ -49,7 +49,7 @@
     },
     en: {
       set: 'Settings', pause: 'Paused', resume: 'Resume', lang: 'Language: English', music: 'Music', on: 'on', off: 'off', disMz: 'My own music', mzOto: 'Auto', mzHep: 'Always',
-      help: 'How to Play', rate: '★ Rate', feed: 'Send feedback', erase: 'Delete my data', eraseSure: 'Sure? Tap again',
+      help: 'How to Play', rate: '★ Rate', feed: 'Send feedback', erase: 'Delete my data', silTtl: 'Delete your data?', silTxt: 'Stages, best score, tips and settings are deleted from this device and from any iCloud copy. This cannot be undone. Your Full Version purchase stays.', silEvet: 'Yes, delete', silHayir: 'Cancel',
       home: 'Main menu', ok: 'OK', share: 'Tell a friend', winShare: 'Share victory', copied: 'Link copied',
       shareText: 'Demir Kağnı: steppe action with a war cart! Made by Mr. Anduv!.', guideReset: 'Tips will show again',
       guideAgain: 'Show tips again', tam: '★ Full Version', restore: 'Restore purchase', later: 'Later',
@@ -89,7 +89,7 @@
 .dk-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .dk-g button,.dk-row button{font:800 14px Rubik,sans-serif;color:#2a1006;background:linear-gradient(#f6d37a,#c9932e);border:1.5px solid #6b4423;border-radius:10px;padding:10px 8px;cursor:pointer}
 .dk-g button.ikinci,.dk-row button.ikinci{color:#f3d58a;background:rgba(40,20,8,.6);border-color:#c9932e}
-.dk-g button.tehlike{color:#fff;background:linear-gradient(#c9483a,#8a2a20)}
+.dk-g button.tehlike,.dk-row button.tehlike{color:#fff;background:linear-gradient(#c9483a,#8a2a20)}
 .dk-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .dk-ver{text-align:center;opacity:.6;font-size:11px;margin-top:10px}
 #dkCoach{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;max-width:min(460px,80vw);background:rgba(34,19,10,.92);border:2px solid #c9932e;border-radius:14px;padding:10px 14px;color:#f6e8c8;font:600 14px/1.4 Rubik,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);text-align:center}
@@ -98,6 +98,7 @@
 #dkCoach[hidden],#dkCoach button[hidden]{display:none}
 #dkToast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:30;background:rgba(20,10,4,.9);color:#f3d58a;border:1px solid #c9932e;border-radius:10px;padding:8px 14px;font:700 14px Rubik,sans-serif}
 #dkToast[hidden]{display:none}
+#dkOvSil .dk-p{width:min(420px,92vw)}#dkOvSil #silHayir{width:100%;min-height:48px}#dkOvSil #silEvet{min-width:60%;min-height:44px}
 #dkOvHelp .dk-row{position:sticky;bottom:-16px;margin:12px -18px -16px;padding:10px 18px 14px;background:#22130a}`;
   document.head.appendChild(css);
 
@@ -118,6 +119,8 @@
 </div></div>
 <div class="dk-ov" id="dkOvHelp" hidden><div class="dk-p"><h2 id="dkHelpTtl"></h2><div id="dkHelpBody"></div>
  <div class="dk-row"><button id="hReset" type="button" class="ikinci"></button><button id="hOk" type="button"></button></div></div></div>
+<div class="dk-ov" id="dkOvSil" hidden role="dialog" aria-modal="true" aria-labelledby="dkSilTtl"><div class="dk-p"><h2 id="dkSilTtl"></h2><p id="dkSilTxt"></p>
+ <div class="dk-row"><button id="silEvet" type="button" class="tehlike"></button></div><div class="dk-row"><button id="silHayir" type="button"></button></div></div></div>
 <div class="dk-ov" id="dkOvTam" hidden><div class="dk-p"><h2 id="dkTamTtl"></h2><p id="dkTamTxt"></p>
  <div class="dk-row"><button id="tBuy" type="button"></button></div>
  <div class="dk-row"><button id="tRestore" type="button" class="ikinci"></button><button id="tLater" type="button" class="ikinci"></button></div></div></div>
@@ -128,9 +131,9 @@
   const wrap = document.createElement('div'); wrap.innerHTML = html; document.body.appendChild(wrap);
   const $ = id => document.getElementById(id);
   const vis = id => !$(id).hidden;
-  const OVS = ['dkOvSet', 'dkOvHelp', 'dkOvTam', 'rateBox'];
+  const OVS = ['dkOvSet', 'dkOvHelp', 'dkOvSil', 'dkOvTam', 'rateBox'];
   const ovOpen = () => OVS.some(vis);
-  let coachOn = false, coachSoft = false, retSet = false, eraseArm = false;
+  let coachOn = false, coachSoft = false, retSet = false, silAn = 0;
 
   function toast(m) { const e = $('dkToast'); e.textContent = m; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 2200); }
 
@@ -200,8 +203,15 @@
   };
   addEventListener('keydown', e => {
     if (e.code !== 'Escape' && e.code !== 'KeyP') return;
+    if (!$('dkOvSil').hidden) { $('silHayir').click(); return; }   // sorudan ayarlara dönülür
     if (ovOpen()) { OVS.forEach(id => $(id).hidden = true); return; }
     if (state !== 'lang') ayarAc();
+  });
+  /* Tab açık pencerenin düğmelerinde döner; arkadaki düğmelere geçmez */
+  addEventListener('keydown', e => {
+    const id = e.key === 'Tab' && OVS.slice().reverse().find(k => $(k) && !$(k).hidden); if (!id) return;
+    const l = [...$(id).querySelectorAll('button:not([disabled]),a[href]')].filter(b => b.offsetParent !== null); if (!l.length) return;
+    e.preventDefault(); const i = l.indexOf(document.activeElement); l[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus();
   });
   /* Arka plana geçince oyun kendiliğinden molaya girer (G128) */
   document.addEventListener('visibilitychange', () => {
@@ -230,7 +240,8 @@
     $('setTam').textContent = t('tam'); $('setTam').hidden = !satisVar() || save.tam;
     $('setRestore').textContent = t('restore'); $('setRestore').hidden = !satisVar();
     $('setFeed').textContent = t('feed');
-    $('setErase').textContent = eraseArm ? t('eraseSure') : t('erase');
+    $('setErase').textContent = t('erase');
+    $('dkSilTtl').textContent = t('silTtl'); $('dkSilTxt').textContent = t('silTxt'); $('silEvet').textContent = t('silEvet'); $('silHayir').textContent = t('silHayir');
     $('setOk').textContent = t('ok'); $('dkVer').textContent = APP_VER;
     $('dkHelpTtl').textContent = t('help'); $('dkHelpBody').innerHTML = t('helpBody');
     $('hReset').textContent = t('guideAgain'); $('hOk').textContent = t('ok');
@@ -242,7 +253,7 @@
     $('dkCoachOk').textContent = t('ok');
     $('dkShare').textContent = '📣 ' + t('share'); $('dkWin').textContent = '📣 ' + t('winShare');
   }
-  function ayarAc() { eraseArm = false; refresh(); $('dkOvSet').hidden = false; gorunur(); }
+  function ayarAc() { refresh(); $('dkOvSet').hidden = false; gorunur(); }
 
   /* ---------- düğmeler ---------- */
   const on = (id, f) => $(id).addEventListener('click', e => { e.stopPropagation(); try { ensureAudio(); snd('sel'); } catch (er) {} f(); gorunur(); });
@@ -261,9 +272,26 @@
   on('setTam', () => { $('dkOvSet').hidden = true; tamEkrani(null); });
   on('setRestore', async () => { const ok = await tamGeriYukle(); toast(ok ? t('tamOk') : t('tamNone')); refresh(); });
   on('setFeed', () => feedback());
+  /* Verilerimi sil: ayrı soru penceresi. "Vazgeç" tam dokunulan yere gelir ve "Evet, sil" ilk 0,6 sn işlemez: art arda dokunuş silemez.
+     Tam Sürüm hakkı aynı kayıtta durduğu için geri yazılır; silmeden sonra (__dkSilindi) süren oyun eski kaydı geri yazamaz. */
   on('setErase', () => {
-    if (!eraseArm) { eraseArm = true; refresh(); setTimeout(() => { eraseArm = false; refresh(); }, 4000); return; }
-    try { Object.keys(localStorage).filter(k => k.indexOf('demirkagni') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload();
+    const r = $('setErase').getBoundingClientRect(), p = $('dkOvSil').firstElementChild;
+    $('dkOvSet').hidden = true; p.style.transform = ''; $('dkOvSil').hidden = false; silAn = Date.now();
+    const q = p.getBoundingClientRect(), v = $('silHayir').getBoundingClientRect();
+    const dy = Math.max(8 - q.top, Math.min(innerHeight - 8 - q.bottom, r.top + r.height / 2 - v.top - v.height / 2));
+    p.style.transform = `translateY(${dy}px)`; $('silHayir').focus();
+  });
+  on('silHayir', () => { $('dkOvSil').hidden = true; ayarAc(); $('setErase').focus(); });
+  on('silEvet', () => {
+    if (window.__dkSilindi || Date.now() - silAn < 600) return;
+    window.__dkSilindi = true;
+    // "anahtar·t / ·h" iCloud silme işaretidir, kalır: silinirse kaybolan bir bulut yazımından sonra eski kayıt geri gelir. Ses, grafik, titreşim varsayılana döner.
+    try {
+      Object.keys(localStorage).filter(k => k.indexOf('demirkagni') === 0 && !/·[th]$/.test(k)).forEach(k => localStorage.removeItem(k));
+      ['mranduv_ses_ayar', 'mranduv_grafik', 'mranduv_grafik_oto', 'mranduv_yazi', 'mrAnduvTitresim', 'mrAnduvHis', 'mrAnduvFM'].forEach(k => localStorage.removeItem(k));
+      if (save.tam) localStorage.setItem(KEY, JSON.stringify({ tam: true }));
+    } catch (e) {}
+    location.reload();
   });
   on('setOk', () => { $('dkOvSet').hidden = true; });
   on('hReset', () => { save.rh = []; persist(); toast(t('guideReset')); });
@@ -291,8 +319,8 @@
     if (g && vis('dkOvHelp')) { const y = [g.axes[1], g.axes[3]].find(v => Math.abs(v || 0) > 0.3) || (g.buttons[13] && g.buttons[13].pressed ? 1 : g.buttons[12] && g.buttons[12].pressed ? -1 : 0); if (y) $('dkOvHelp').firstElementChild.scrollTop += y * 9; }
     return m || kolTut;
   }
-  const kolIlk = () => $(vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? ($('dkResume').hidden ? 'setLang' : 'dkResume') : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : 'dkCoachOk');
-  function kolGeri() { const id = vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? 'setOk' : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : null; if (id) $(id).click(); return true; }
+  const kolIlk = () => vis('dkOvSet') && document.activeElement === $('setErase') ? $('setErase') : $(vis('dkOvSil') ? 'silHayir' : vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? ($('dkResume').hidden ? 'setLang' : 'dkResume') : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : 'dkCoachOk');
+  function kolGeri() { const id = vis('dkOvSil') ? 'silHayir' : vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? 'setOk' : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : null; if (id) $(id).click(); return true; }
   addEventListener('keydown', e => { if (e._oyunKolu && e.code === 'KeyC' && (state === 'mlist' || state === 'select') && !ovOpen()) window.__dkGeri(); });
 
   window.__kabuk = { surum: APP_VER, kolMenu, kolIlk, kolGeri, save, tamMi, tamSinir, showTip, ayarAc, tamEkrani, get coachOn() { return coachOn; } };
