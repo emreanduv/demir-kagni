@@ -151,6 +151,9 @@
   const tamSinir = () => { if (!save.sinir38) { const h = (typeof PROG !== 'undefined' ? PROG.acik : 0) + 1; save.sinir38 = 38 * Math.max(1, Math.ceil(h / 38)); persist(); } return save.sinir38; };
   let tamSonra = null, tamFiyat = '';
   function tamAc() { save.tam = true; tamKoru(); persist(); refresh(); }
+  /* hak iCloud'dan ya da öteki kayıttan geldi: oyun yeniden açılmadan açılır; soru kapanınca kayda da işlenir */
+  if (window.ESITLE_HAK) ESITLE_HAK.geldi = () => { save.tam = true; refresh(); if (!$('dkOvTam').hidden) tamKapat(true); };
+  addEventListener('mranduv-esitle-soru', e => { if (!e.detail.acik) setTimeout(() => { tamKoru(); if (save.tam) persist(); refresh(); }, 1200); });
   async function tamFiyatOku() { if (!NP()) return ''; try { const r = await NP().getProducts({ productIdentifiers: [TAM_URUN], productType: 'inapp' }); return (r && r.products && r.products[0] && r.products[0].priceString) || ''; } catch (e) { return ''; } }
   async function tamSatinAl() { if (!NP()) return false; try { const r = await NP().purchaseProduct({ productIdentifier: TAM_URUN, productType: 'inapp', quantity: 1 }); if (r && r.transactionId) { tamAc(); return true; } } catch (e) {} return false; }
   async function tamGeriYukle() { if (!NP()) return false; try { try { await NP().restorePurchases(); } catch (e) {} const r = await NP().getPurchases({ productType: 'inapp' }); if (((r && r.purchases) || []).some(p => p.productIdentifier === TAM_URUN)) { tamAc(); return true; } } catch (e) {} return false; }
