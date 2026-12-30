@@ -220,10 +220,9 @@
     const l = [...$(id).querySelectorAll('button:not([disabled]),a[href]')].filter(b => b.offsetParent !== null); if (!l.length) return;
     e.preventDefault(); const i = l.indexOf(document.activeElement); l[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus();
   });
-  /* Arka plana geçince oyun kendiliğinden molaya girer (G128) */
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && (state === 'play' || state === 'intro' || state === 'card') && !ovOpen()) ayarAc();
-  });
+  /* Arka plana geçince (G128) ya da oynanan kol kopunca oyun kendiliğinden molaya girer; menülerde ekran değişmez */
+  const arkaMola = () => { if ((state === 'play' || state === 'intro' || state === 'card') && !ovOpen()) ayarAc(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) arkaMola(); });
 
   /* ---------- görünürlük ---------- */
   let sonDurum = '';
@@ -330,6 +329,6 @@
   function kolGeri() { const id = vis('dkOvSil') ? 'silHayir' : vis('dkOvHelp') ? 'hOk' : vis('dkOvSet') ? 'setOk' : vis('dkOvTam') ? 'tLater' : vis('rateBox') ? 'rLater' : null; if (id) $(id).click(); return true; }
   addEventListener('keydown', e => { if (e._oyunKolu && e.code === 'KeyC' && (state === 'mlist' || state === 'select') && !ovOpen()) window.__dkGeri(); });
 
-  window.__kabuk = { surum: APP_VER, kolMenu, kolIlk, kolGeri, save, tamMi, tamSinir, showTip, ayarAc, tamEkrani, get coachOn() { return coachOn; } };
+  window.__kabuk = { surum: APP_VER, kolMenu, kolIlk, kolGeri, save, tamMi, tamSinir, showTip, ayarAc, arkaMola, tamEkrani, get coachOn() { return coachOn; } };
   refresh(); gorunur();
 })();
